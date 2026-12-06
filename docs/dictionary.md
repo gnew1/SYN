@@ -150,3 +150,6 @@ See the JSON inventory and [formal grammar](grammar.md). Runtime pre/postconditi
 | `any_bool` | (ListBool) → Bool | At least one element true; false for empty list | `(any_bool (list Bool false true))` → `true` |
 
 See [data semantics](data.md) for precise resource charging and restrictions.
+
+## Standard library 0.14
+See [standard library](stdlib.md) for all 40 additional executable primitives, signatures, domains, examples and resource charges. The semantic JSON dictionary includes each entry and family classification.

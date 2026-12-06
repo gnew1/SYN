@@ -35,8 +35,11 @@ class Compiler(unittest.TestCase):
         for p in ps:self.assertEqual(compiled(p)['run'](),module.execute(p))
     def test_all_primitives(self):
         values={'Int':C(2),'Bool':C(True),'ListInt':['list','Int',C(3),C(4),C(5)],'ListBool':['list','Bool',C(True),C(False),C(True)],'PairInt':O('pair_int',C(3),C(4)),'OptionInt':O('some_int',C(2)),'OptionBool':O('some_bool',C(False))}
+        import module_text
+        dictionary=json.loads(Path('semantic_dictionary.json').read_text())
         for n,(ins,ret,_) in module.OPS.items():
-            p=P(O(n,*[values[t] for t in ins]),ret=ret)
+            entry=dictionary['primitives'][n]
+            p=module_text.parse('(module main (fn main () '+ret+' (body '+entry['example']['source']+')))') if 'library' in entry else P(O(n,*[values[t] for t in ins]),ret=ret)
             self.assertEqual(compiled(p)['run'](),module.execute(p),n)
     def test_errors(self):
         for p,inputs in [(P(O('div',C(1),C(0))),{}),(P(C(1),ensures=[C(False)]),{}),

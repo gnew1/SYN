@@ -19,7 +19,7 @@ import import_python
 import compose
 import state_cap
 
-VERSION='0.13.0'
+VERSION='0.14.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -37,13 +37,13 @@ def run_program(p,inputs=None,fuel=None):
     return {'value':syn.execute(p,inputs)}
 def inventory():
     return json.loads(syn_resources.read_text('semantic_dictionary.json'))
-def find_concepts(name=None,output=None):
+def find_concepts(name=None,output=None,library=None):
     d=inventory()
     if name:
         for section in ('primitives','forms','types','declarations'):
             if name in d[section]:return {'name':name,'category':section,'definition':d[section][name]}
         syn.fail('E_REF',name,'unknown implemented concept')
-    return {'version':d['version'],'concepts':[{'name':n,'signature':v['signature']} for n,v in d['primitives'].items() if output is None or v['signature']['output']==output]}
+    return {'version':d['version'],'concepts':[{'name':n,'signature':v['signature']} for n,v in d['primitives'].items() if (output is None or v['signature']['output']==output) and (library is None or v.get('library')==library)]}
 def inspect(p,target=None):
     b=cli.backend(p);report=b.validate(p);base=b.identity(p)
     if b is syn and target is not None:return agent.Session(p).inspect(target)
@@ -127,7 +127,7 @@ def main(argv=None):
         if cmd=='synth':
             p.add_argument('--target',required=True);p.add_argument('--cases',required=True)
             p.add_argument('--constants',default='[0,1,true,false]');p.add_argument('--limit',type=int,default=128)
-    d=sub.add_parser('dict');d.add_argument('name',nargs='?');d.add_argument('--output',choices=sorted(module.TYPES))
+    d=sub.add_parser('dict');d.add_argument('name',nargs='?');d.add_argument('--output',choices=sorted(module.TYPES));d.add_argument('--library',choices=sorted(inventory().get('libraries',{})))
     g=sub.add_parser('learn');g.add_argument('--store',required=True);g.add_argument('--name',required=True);g.add_argument('--domain',required=True);g.add_argument('--baseline',required=True);g.add_argument('--candidate',required=True);g.add_argument('--cases',required=True);g.add_argument('--fuel',type=int,default=10000)
     g=sub.add_parser('registry');g.add_argument('--store',required=True);g.add_argument('--output',choices=sorted(module.TYPES))
     for command in ('evidence','replay','recall','reuse'):
@@ -147,7 +147,7 @@ def main(argv=None):
     try:
         if a.command=='init':
             module_text.parse(TEMPLATE);write_new(a.file,TEMPLATE);out({'created':a.file});return 0
-        if a.command=='dict':out(find_concepts(a.name,a.output));return 0
+        if a.command=='dict':out(find_concepts(a.name,a.output,a.library));return 0
         if a.command=='grammar':
             if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
             print(syn_resources.read_text('docs/grammar.md'),end='');return 0
