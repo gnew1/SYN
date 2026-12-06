@@ -24,7 +24,7 @@ class Vector:
 def value_type(x,path):
     text_type=text_value_type(x,path,fail)
     if text_type is not None:return text_type
-    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return x.type
+    if isinstance(x,(sr.RecordValue,sr.VariantValue,sr.CollectionValue)): return x.type
     t=composite_type(x)
     if t is not None: return t
     if isinstance(x,Vector): return x.type
@@ -45,7 +45,7 @@ def value(x,t,path,schemas=None):
     return v
 def external(x,schemas=None):
     if type(x) is bytes:return x.hex()
-    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
+    if isinstance(x,(sr.RecordValue,sr.VariantValue,sr.CollectionValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
     return list(x.items) if isinstance(x,Vector) else external_composite(x)
 def affine(n,d,a,b):
     if n<0 or d<=0: raise ValueError('requires n >= 0 and d > 0')

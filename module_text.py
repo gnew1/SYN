@@ -62,7 +62,7 @@ def expression(x,path='expr'):
     if op in ('call','list','map','filter','fold'):
         if not args:syn.fail('E_ARITY',path,'missing name or element type')
         return [op,atom(args[0],path),*[ex(i) for i in range(1,len(args))]]
-    if op in module.OPS or op.startswith(('make__','get__','is__','as__')):
+    if op in module.OPS or op.startswith(('make__','get__','is__','as__','empty__','size__','at__','append__','replace__','has__','lookup__','put__','remove__')):
         return ['op',op,*[ex(i) for i in range(len(args))]]
     syn.fail('E_OP',path,'unknown source expression',operation=op)
 
@@ -71,7 +71,7 @@ def parse(src):
     if len(tree)<3 or tree[0]!='module':syn.fail('E_FORMAT',None,'expected (module ENTRY FUNCTION...)')
     entry=atom(tree[1],'entry');fs={};schemas={}
     for row in tree[2:]:
-        if isinstance(row,list) and row and row[0] in ('record','variant'):
+        if isinstance(row,list) and row and row[0] in ('record','variant','sequence','dictionary'):
             if len(row)!=3 or not isinstance(row[2],list):syn.fail('E_SCHEMA',None,'expected named schema and member pairs')
             n=atom(row[1],'schema')
             if n in schemas:syn.fail('E_DUPLICATE',n,'duplicate schema')

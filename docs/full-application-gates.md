@@ -15,3 +15,5 @@ A real migration must not count an opaque foreign-code payload, stub, or unverif
 0.16 adds a first narrow Rust frontend with checked u64/i64/bool functions, source identity and function-level maps. This is partial B, not coverage of a full Rust crate. All full application gates remain open.
 
 0.17 adds a commit-pinned tree inventory and optional partial AST bundle. Per-file import and generated Python syntax check are not application linking, equivalence or acceptance. Product completion remains false.
+
+0.18 adds bounded nominal sequence and dictionary types of structured values. A remains partial (no recursion, streaming or unrestricted polymorphism). Target for hybrid applications: at least 90% of a frozen original first-party code denominator genuinely translated, remaining native adapters explicitly declared; equivalence/product gates independent of coverage.

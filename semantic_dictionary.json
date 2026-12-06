@@ -1,5 +1,5 @@
 {
-  "version": "0.15",
+  "version": "0.18",
   "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
   "types": {
     "Int": {
@@ -3656,7 +3656,28 @@
       "test": "is__NAME__TAG",
       "extract": "as__NAME__TAG"
     },
-    "constraints": "nominal acyclic bounded types; schema-specific signatures returned by check; see docs/schemas.md"
+    "constraints": "nominal acyclic bounded types; schema-specific signatures returned by check; see docs/schemas.md",
+    "sequence": {
+      "declaration": "(sequence NAME ((item TYPE)))",
+      "operations": [
+        "empty__NAME",
+        "size__NAME",
+        "at__NAME",
+        "append__NAME",
+        "replace__NAME"
+      ]
+    },
+    "dictionary": {
+      "declaration": "(dictionary NAME ((key Text|Int) (value TYPE)))",
+      "operations": [
+        "empty__NAME",
+        "size__NAME",
+        "has__NAME",
+        "lookup__NAME",
+        "put__NAME",
+        "remove__NAME"
+      ]
+    }
   },
   "libraries": {
     "math": [
