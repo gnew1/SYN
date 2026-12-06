@@ -1,0 +1,35 @@
+[
+  {
+    "inputs": {
+      "xs": [
+        5,
+        8,
+        5
+      ]
+    },
+    "expected": 18
+  },
+  {
+    "inputs": {
+      "xs": []
+    },
+    "expected": 0
+  },
+  {
+    "inputs": {
+      "xs": [
+        -5,
+        3
+      ]
+    },
+    "expected": -2
+  },
+  {
+    "inputs": {
+      "xs": [
+        true
+      ]
+    },
+    "error": "E_TYPE"
+  }
+]

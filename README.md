@@ -3,10 +3,22 @@
 
 New code language for AI and by AI. SYN is an independent Apache-2.0 open-source research language for typed, executable cognitive representations. It seeks fewer tokens, retries, model calls, joules and bytes per correctly solved task. No LLM is required to interpret or execute its supported programs.
 
-## Experimental v0.7 (graph 0.1 + module 0.2)
+## PMV v0.8.0 (graph 0.1 + module 0.2)
 The bounded pure DAG kernel supports integers, booleans, typed holes, structured diagnostics, exact affine sums and deterministic execution. The agent layer adds focused context, dictionary lookup by signature, hash-guarded atomic patches, and incremental execution with dependency-based invalidation. Type-preserving edits now check only changed definitions; topology changes rebuild reachability, and hashing still scans the graph. Compact line notation round-trips deterministically. These are engineering mechanisms, not evidence of lower LLM energy. SYN-M adds typed pure functions, bounded recursion and loops, lists, map/filter/fold and runtime contracts. SYN-SELECT searches single-hole candidates deterministically against explicit tests. SYN-MT adds a compact prefix module syntax; the unified CLI accepts all four representations without neural translation. Standalone Python compiler supports every implemented graph/module operation; no SYN runtime installation needed for generated files. Adds fixed PairInt/OptionInt/OptionBool, collection algorithms and deterministic resource charging (shared interpreter/compiler semantics). No native machine-code backend, effects, formal proof checker or autonomous generalization learner yet.
 
-Python 3.10+, standard library only:
+## Portable PMV (Python 3.10+, standard library only)
+
+```sh
+python build_pmv.py
+python dist/syn.pyz --version
+python dist/syn.pyz demo
+python dist/syn.pyz init main.synmt
+python dist/syn.pyz run main.synmt --inputs '{"xs":[5,8,5]}'
+python dist/syn.pyz compile main.synmt --out program.py
+```
+
+[PMV user manual and acceptance contract](docs/pmv.md). Copy the single archive to a clean directory; no pip installation or network needed for supported operations. The source tools remain available:
+
 ```sh
 python -m unittest discover -s tests -v
 python syn.py check examples/hole.syn

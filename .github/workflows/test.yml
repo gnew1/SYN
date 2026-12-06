@@ -24,3 +24,25 @@ jobs:
       - run: python benchmarks/compiler_bench.py
       - run: python benchmarks/data.py
       - run: python cli.py run examples/lookup.synmt --inputs '{"xs":[5,8,5],"key":8}'
+
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_pmv.py -v
+      - run: python build_pmv.py
+      - run: python dist/syn.pyz demo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: syn-pmv-${{ matrix.os }}
+          path: dist/syn.pyz
+          if-no-files-found: error
