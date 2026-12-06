@@ -1,0 +1,12 @@
+(module main
+  (fn square ((x Int)) Int
+    (ensures (not (lt result 0)))
+    (body (mul x x)))
+  (fn positive ((x Int)) Bool
+    (body (lt 0 x)))
+  (fn sum2 ((acc Int) (x Int)) Int
+    (body (add acc x)))
+  (fn main ((xs ListInt)) Int
+    (ensures (not (lt result 0)))
+    (body (let positive_values (filter positive xs) (fold sum2 0 (map square positive_values)))))
+)
