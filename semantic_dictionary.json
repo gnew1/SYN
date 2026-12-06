@@ -1,0 +1,801 @@
+{
+  "version": "0.6",
+  "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
+  "types": {
+    "Int": {
+      "domain": "signed integers with magnitude <= 2^256-1",
+      "encoding": "JSON integer",
+      "implicit_conversion": false
+    },
+    "Bool": {
+      "domain": "true or false only",
+      "encoding": "JSON boolean",
+      "implicit_conversion": false
+    },
+    "ListInt": {
+      "domain": "0..256 Int values",
+      "encoding": "JSON array; immutable internally"
+    },
+    "ListBool": {
+      "domain": "0..256 Bool values",
+      "encoding": "JSON array; immutable internally"
+    }
+  },
+  "primitives": {
+    "add": {
+      "id": "syn.primitive.add",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "a + b",
+      "domain": "result magnitude <= 256 bits",
+      "errors": [
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer addition",
+      "example": {
+        "source": "(add 2 3)",
+        "result": 5
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "sub": {
+      "id": "syn.primitive.sub",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "a - b",
+      "domain": "result magnitude <= 256 bits",
+      "errors": [
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer subtraction",
+      "example": {
+        "source": "(sub 2 3)",
+        "result": -1
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "mul": {
+      "id": "syn.primitive.mul",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "a * b",
+      "domain": "result magnitude <= 256 bits",
+      "errors": [
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer multiplication",
+      "example": {
+        "source": "(mul 6 7)",
+        "result": 42
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "lt": {
+      "id": "syn.primitive.lt",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "a < b",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer comparison",
+      "example": {
+        "source": "(lt 2 3)",
+        "result": true
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "eq": {
+      "id": "syn.primitive.eq",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "a = b",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer comparison",
+      "example": {
+        "source": "(eq 2 3)",
+        "result": false
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "and": {
+      "id": "syn.primitive.and",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "a and b (both arguments evaluated)",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(and true false)",
+        "result": false
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "or": {
+      "id": "syn.primitive.or",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "a or b (both arguments evaluated)",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(or true false)",
+        "result": true
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "not": {
+      "id": "syn.primitive.not",
+      "signature": {
+        "inputs": [
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "not a",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(not false)",
+        "result": true
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "select_int": {
+      "id": "syn.primitive.select_int",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "if c then a else b; both alternatives evaluated",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(select_int true 4 9)",
+        "result": 4
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "select_bool": {
+      "id": "syn.primitive.select_bool",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "if c then a else b; both alternatives evaluated",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(select_bool false true false)",
+        "result": false
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "affine_sum": {
+      "id": "syn.primitive.affine_sum",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int",
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "k=ceil(n/d); a*d*k*(k-1)/2+b*k; sum over x=0,d,...<n",
+      "domain": "n >= 0, d > 0, result magnitude <= 256 bits",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant count of bounded big-integer operations; no traversal",
+      "example": {
+        "source": "(affine_sum 10 3 7 -2)",
+        "result": 118
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "algebraic identity and randomized reference tests; no machine-checked proof",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "require_int": {
+      "id": "syn.primitive.require_int",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "return v if c else error; both arguments evaluated",
+      "domain": "c is true",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(require_int true 7)",
+        "result": 7
+      },
+      "formats": [
+        "graph-0.1",
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "div": {
+      "id": "syn.primitive.div",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "floor(a/b)",
+      "domain": "b != 0; result magnitude <= 256 bits",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer division",
+      "example": {
+        "source": "(div -7 3)",
+        "result": -3
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "mod": {
+      "id": "syn.primitive.mod",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "a - b*floor(a/b)",
+      "domain": "b != 0",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "integer division",
+      "example": {
+        "source": "(mod -7 3)",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "len_int": {
+      "id": "syn.primitive.len_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "number of list elements",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(len_int (list Int 4 5))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "len_bool": {
+      "id": "syn.primitive.len_bool",
+      "signature": {
+        "inputs": [
+          "ListBool"
+        ],
+        "output": "Int"
+      },
+      "semantics": "number of list elements",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "example": {
+        "source": "(len_bool (list Bool true false))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "get_int": {
+      "id": "syn.primitive.get_int",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "xs[i], zero based",
+      "domain": "0 <= i < len(xs)",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant indexed access",
+      "example": {
+        "source": "(get_int (list Int 4 5) 1)",
+        "result": 5
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "get_bool": {
+      "id": "syn.primitive.get_bool",
+      "signature": {
+        "inputs": [
+          "ListBool",
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "xs[i], zero based",
+      "domain": "0 <= i < len(xs)",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant indexed access",
+      "example": {
+        "source": "(get_bool (list Bool true false) 0)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "push_int": {
+      "id": "syn.primitive.push_int",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "new list xs followed by x; original unchanged",
+      "domain": "len(xs) < 256",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "linear in list length",
+      "example": {
+        "source": "(push_int (list Int 4) 5)",
+        "result": [
+          4,
+          5
+        ]
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "push_bool": {
+      "id": "syn.primitive.push_bool",
+      "signature": {
+        "inputs": [
+          "ListBool",
+          "Bool"
+        ],
+        "output": "ListBool"
+      },
+      "semantics": "new list xs followed by x; original unchanged",
+      "domain": "len(xs) < 256",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "linear in list length",
+      "example": {
+        "source": "(push_bool (list Bool true) false)",
+        "result": [
+          true,
+          false
+        ]
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification and differential tests",
+      "pareto": "K",
+      "status": "implemented"
+    }
+  },
+  "forms": {
+    "const": {
+      "typing": "literal -> T",
+      "syntax": "literal scalar",
+      "meaning": "Literal is Bool or bounded Int; no conversion.",
+      "example": "4",
+      "status": "implemented",
+      "effects": []
+    },
+    "var": {
+      "typing": "Γ(x)=T",
+      "syntax": "name",
+      "meaning": "Lexically bound reference; reserved literal names use (var NAME).",
+      "example": "x",
+      "status": "implemented",
+      "effects": []
+    },
+    "hole": {
+      "typing": "T",
+      "syntax": "(hole T)",
+      "meaning": "Produces static scope/type diagnostic; prevents execution and compilation.",
+      "example": "(hole Int)",
+      "status": "implemented",
+      "effects": []
+    },
+    "let": {
+      "typing": "a:T, body:U under Γ+x:T -> U",
+      "syntax": "(let NAME A BODY)",
+      "meaning": "Evaluate A once, extend immutable lexical scope; no shadowing.",
+      "example": "(let x 2 (mul x x))",
+      "status": "implemented",
+      "effects": []
+    },
+    "if": {
+      "typing": "Bool,T,T -> T",
+      "syntax": "(if C A B)",
+      "meaning": "Only chosen branch runs; both branches statically checked.",
+      "example": "(if true 1 2)",
+      "status": "implemented",
+      "effects": []
+    },
+    "assert": {
+      "typing": "Bool,T -> T",
+      "syntax": "(assert C V)",
+      "meaning": "Evaluate C; false raises E_ASSERT; otherwise evaluate V.",
+      "example": "(assert true 42)",
+      "status": "implemented",
+      "effects": []
+    },
+    "op": {
+      "typing": "primitive signature",
+      "syntax": "(PRIMITIVE ARG...)",
+      "meaning": "Eager, exact typed argument matching; domain checked.",
+      "example": "(add 1 2)",
+      "status": "implemented",
+      "effects": []
+    },
+    "call": {
+      "typing": "f:(T1,...,Tn)->R",
+      "syntax": "(call F ARG...)",
+      "meaning": "Evaluate arguments left to right; execute contracts and body, bounded recursion.",
+      "example": "(call square 7)",
+      "status": "implemented",
+      "effects": []
+    },
+    "list": {
+      "typing": "T... -> ListT, T scalar",
+      "syntax": "(list T ITEM...)",
+      "meaning": "Immutable homogeneous list, 0..256 elements.",
+      "example": "(list Int 1 2)",
+      "status": "implemented",
+      "effects": []
+    },
+    "map": {
+      "typing": "f:T->U, ListT -> ListU",
+      "syntax": "(map F XS)",
+      "meaning": "Calls f once per element in order; U scalar.",
+      "example": "(map square xs)",
+      "status": "implemented",
+      "effects": []
+    },
+    "filter": {
+      "typing": "f:T->Bool, ListT -> ListT",
+      "syntax": "(filter F XS)",
+      "meaning": "Retain elements whose predicate is true in original order.",
+      "example": "(filter positive xs)",
+      "status": "implemented",
+      "effects": []
+    },
+    "fold": {
+      "typing": "f:(A,T)->A, A,ListT -> A",
+      "syntax": "(fold F INIT XS)",
+      "meaning": "Sequential left fold; initial value for empty list.",
+      "example": "(fold sum2 0 xs)",
+      "status": "implemented",
+      "effects": []
+    },
+    "while": {
+      "typing": "init:T, condition:Bool and next:T in Γ+x:T -> T",
+      "syntax": "(while NAME INIT C NEXT)",
+      "meaning": "Evaluate init once; test condition before each iteration; replace state; fuel bounded.",
+      "example": "(while i 0 (lt i 5) (add i 1))",
+      "status": "implemented",
+      "effects": []
+    }
+  },
+  "graph_forms": {
+    "const": "literal Bool or Int; no references",
+    "input": "named input of declared scalar type",
+    "hole": "typed placeholder; blocks execution and compilation"
+  },
+  "declarations": {
+    "module": "named entry and 1..128 functions",
+    "fn": "ordered typed parameters, return type, body",
+    "requires": "Boolean clauses evaluated in parameter scope before body; E_PRE",
+    "ensures": "Boolean clauses in parameter + result scope after body; E_POST",
+    "return": "graph root declaration; references an existing node"
+  },
+  "limits": {
+    "graph_nodes": 4096,
+    "source_bytes": 1000000,
+    "int_bits": 256,
+    "list_length": 256,
+    "functions": 128,
+    "parameters": 16,
+    "expression_nodes": 8192,
+    "static_depth": 48,
+    "runtime_depth": 100,
+    "max_fuel": 100000
+  },
+  "planned": {
+    "DATA": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "QUERY": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "FLOW": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "RULE": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "STATE": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "EVENT": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "CALC": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "STORE": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "API": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "VIEW": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "AUTH": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "RIGHT": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "TX": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "SYNC": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "TASK": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "AI": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "SEC": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "TEST": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "DEPLOY": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    },
+    "PATCH": {
+      "status": "roadmap family; not an executable keyword",
+      "coverage": "unmeasured"
+    }
+  }
+}
