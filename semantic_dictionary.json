@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
   "types": {
     "Int": {
@@ -19,6 +19,18 @@
     "ListBool": {
       "domain": "0..256 Bool values",
       "encoding": "JSON array; immutable internally"
+    },
+    "PairInt": {
+      "domain": "immutable product of two Int fields, first and second",
+      "encoding": "JSON object with exactly first and second"
+    },
+    "OptionInt": {
+      "domain": "tagged absence or one Int value",
+      "encoding": "{\"tag\":\"none\"} or {\"tag\":\"some\",\"value\":integer}"
+    },
+    "OptionBool": {
+      "domain": "tagged absence or one Bool value",
+      "encoding": "{\"tag\":\"none\"} or {\"tag\":\"some\",\"value\":boolean}"
     }
   },
   "primitives": {
@@ -583,6 +595,645 @@
       ],
       "evidence": "executable specification and differential tests",
       "pareto": "K",
+      "status": "implemented"
+    },
+    "pair_int": {
+      "id": "syn.primitive.pair_int",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "PairInt"
+      },
+      "semantics": "Construct immutable pair with named first and second fields",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(pair_int 3 7)",
+        "result": {
+          "first": 3,
+          "second": 7
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "first_int": {
+      "id": "syn.primitive.first_int",
+      "signature": {
+        "inputs": [
+          "PairInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Read first field",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(first_int (pair_int 3 7))",
+        "result": 3
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "second_int": {
+      "id": "syn.primitive.second_int",
+      "signature": {
+        "inputs": [
+          "PairInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Read second field",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(second_int (pair_int 3 7))",
+        "result": 7
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "none_int": {
+      "id": "syn.primitive.none_int",
+      "signature": {
+        "inputs": [],
+        "output": "OptionInt"
+      },
+      "semantics": "Construct absent integer",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(none_int)",
+        "result": {
+          "tag": "none"
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "some_int": {
+      "id": "syn.primitive.some_int",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "Construct present integer",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(some_int 0)",
+        "result": {
+          "tag": "some",
+          "value": 0
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "has_int": {
+      "id": "syn.primitive.has_int",
+      "signature": {
+        "inputs": [
+          "OptionInt"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Check whether integer is present",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(has_int (some_int 0))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "unwrap_int": {
+      "id": "syn.primitive.unwrap_int",
+      "signature": {
+        "inputs": [
+          "OptionInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Return contained integer; fail on absence",
+      "domain": "tag is some",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(unwrap_int (some_int 8))",
+        "result": 8
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "default_int": {
+      "id": "syn.primitive.default_int",
+      "signature": {
+        "inputs": [
+          "OptionInt",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Present integer or supplied fallback; both arguments eager",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(default_int (none_int) 9)",
+        "result": 9
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "none_bool": {
+      "id": "syn.primitive.none_bool",
+      "signature": {
+        "inputs": [],
+        "output": "OptionBool"
+      },
+      "semantics": "Construct absent Boolean",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(none_bool)",
+        "result": {
+          "tag": "none"
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "some_bool": {
+      "id": "syn.primitive.some_bool",
+      "signature": {
+        "inputs": [
+          "Bool"
+        ],
+        "output": "OptionBool"
+      },
+      "semantics": "Construct present Boolean, including false",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(some_bool false)",
+        "result": {
+          "tag": "some",
+          "value": false
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "has_bool": {
+      "id": "syn.primitive.has_bool",
+      "signature": {
+        "inputs": [
+          "OptionBool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Check whether Boolean is present",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(has_bool (some_bool false))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "unwrap_bool": {
+      "id": "syn.primitive.unwrap_bool",
+      "signature": {
+        "inputs": [
+          "OptionBool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Return contained Boolean; fail on absence",
+      "domain": "tag is some",
+      "errors": [
+        "E_DOMAIN"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(unwrap_bool (some_bool false))",
+        "result": false
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "default_bool": {
+      "id": "syn.primitive.default_bool",
+      "signature": {
+        "inputs": [
+          "OptionBool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Present Boolean or supplied fallback; both arguments eager",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "constant",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(default_bool (none_bool) true)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "K",
+      "status": "implemented"
+    },
+    "sum_int": {
+      "id": "syn.primitive.sum_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Exact mathematical sum; check final result magnitude, not intermediate prefixes",
+      "domain": "final magnitude <= 2^256-1",
+      "errors": [
+        "E_VALUE"
+      ],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(sum_int (list Int 4 -2 7))",
+        "result": 9
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "sort_int": {
+      "id": "syn.primitive.sort_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Ascending sort preserving multiplicities",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n log n) worst-case comparisons",
+      "extra_fuel": "n*(max(1,bit_length(n))+1)",
+      "example": {
+        "source": "(sort_int (list Int 3 1 3 -2))",
+        "result": [
+          -2,
+          1,
+          3,
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "unique_int": {
+      "id": "syn.primitive.unique_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Remove duplicates preserving first occurrence order",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "expected O(n); bounded n",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(unique_int (list Int 3 1 3 -2))",
+        "result": [
+          3,
+          1,
+          -2
+        ]
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "reverse_int": {
+      "id": "syn.primitive.reverse_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Reverse order without changing input",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(reverse_int (list Int 3 1 -2))",
+        "result": [
+          -2,
+          1,
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "count_int": {
+      "id": "syn.primitive.count_int",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Count exact integer occurrences",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(count_int (list Int 3 1 3) 3)",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "index_int": {
+      "id": "syn.primitive.index_int",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "First zero-based index or absence",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(index_int (list Int 3 1 3) 1)",
+        "result": {
+          "tag": "some",
+          "value": 1
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "min_int": {
+      "id": "syn.primitive.min_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "Minimum or absence for empty list",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(min_int (list Int))",
+        "result": {
+          "tag": "none"
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "max_int": {
+      "id": "syn.primitive.max_int",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "Maximum or absence for empty list",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n)",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(max_int (list Int -5 -2))",
+        "result": {
+          "tag": "some",
+          "value": -2
+        }
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "all_bool": {
+      "id": "syn.primitive.all_bool",
+      "signature": {
+        "inputs": [
+          "ListBool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "All elements true; true for empty list",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n) upper bound",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(all_bool (list Bool))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
+      "status": "implemented"
+    },
+    "any_bool": {
+      "id": "syn.primitive.any_bool",
+      "signature": {
+        "inputs": [
+          "ListBool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "At least one element true; false for empty list",
+      "domain": "all typed inputs",
+      "errors": [],
+      "evaluation": "eager left to right; input types checked statically",
+      "effects": [],
+      "complexity": "O(n) upper bound",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(any_bool (list Bool false true))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2"
+      ],
+      "evidence": "executable specification; dictionary examples and regression tests",
+      "pareto": "P0-candidate (coverage unmeasured)",
       "status": "implemented"
     }
   },

@@ -1,0 +1,3 @@
+(module lookup
+  (fn lookup ((xs ListInt) (key Int)) OptionInt
+    (body (index_int xs key))))

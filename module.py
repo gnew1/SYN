@@ -6,8 +6,9 @@ import json
 import re
 import sys
 import syn
+from data_primitives import COMPOSITE_TYPES, composite_type, decode_composite, external_composite, extension_ops, extra_fuel
 
-TYPES = frozenset(('Int','Bool','ListInt','ListBool'))
+TYPES = frozenset(('Int','Bool','ListInt','ListBool')) | COMPOSITE_TYPES
 MAX_LIST=256
 MAX_DEPTH=48
 MAX_RUNTIME_DEPTH=100
@@ -24,6 +25,8 @@ def list_type(t):
 def element_type(t):
     return t[4:] if t in ('ListInt','ListBool') else None
 def value_type(x,path):
+    t=composite_type(x)
+    if t is not None: return t
     if type(x) is tuple:
         syn.fail('E_INTERNAL',path,'list value must carry an element type')
     if isinstance(x,Vector):
@@ -34,6 +37,7 @@ class Vector:
     def __init__(self,t,items):
         self.type=t; self.items=tuple(items)
 def value(x,t,path):
+    if t in COMPOSITE_TYPES: return decode_composite(x,t,path,value,syn.fail)
     if t in ('Int','Bool'):
         if syn.value_type(x,path)!=t:
             syn.fail('E_TYPE',path,'value type mismatch',expected=t)
@@ -42,7 +46,7 @@ def value(x,t,path):
         syn.fail('E_VALUE',path,'expected bounded JSON array',expected=t)
     return Vector(t,[value(v,element_type(t),path) for v in x])
 def external(x):
-    return list(x.items) if isinstance(x,Vector) else x
+    return list(x.items) if isinstance(x,Vector) else external_composite(x)
 
 def need(got,expected,path):
     if got!=expected: syn.fail('E_TYPE',path,'type mismatch',expected=expected,received=got)
@@ -69,6 +73,8 @@ for t in ('Int','Bool'):
     OPS['len_'+suffix]=((lt,),'Int',lambda xs:len(xs.items))
     OPS['get_'+suffix]=((lt,'Int'),t,get)
     OPS['push_'+suffix]=((lt,t),lt,push)
+
+OPS.update(extension_ops(Vector))
 
 class Checker:
     def __init__(self,sigs):
@@ -204,7 +210,8 @@ class Runtime:
         if op=='call': return self.call(a[0],[sub(i) for i in range(1,len(a))],depth+1)
         if op=='op':
             vals=[sub(i) for i in range(1,len(a))]
-            if a[0].startswith('push_'): self.tick(len(vals[0].items)+1,path,depth)
+            charge=extra_fuel(a[0],vals)
+            if charge: self.tick(charge,path,depth)
             try: v=OPS[a[0]][2](*vals)
             except ValueError as exc: syn.fail('E_DOMAIN',path,str(exc))
             need(value_type(v,path),OPS[a[0]][1],path);return v

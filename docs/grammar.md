@@ -1,4 +1,4 @@
-# SYN v0.6 — lexical, syntactic and semantic grammar
+# SYN v0.7 — lexical, syntactic and semantic grammar
 This consolidates the implemented formats. Graph 0.1 and module 0.2 are different semantic representations; both are compiled. No implicit translation between arbitrary graphs and modules is claimed.
 
 ## Lexical grammar (compact module)
@@ -8,7 +8,8 @@ digit = "0".."9" ;
 identifier = letter, { letter | digit } ;
 integer = ["-"], ("0" | ("1".."9"), {digit}) ;
 boolean = "true" | "false" ;
-type = "Int" | "Bool" | "ListInt" | "ListBool" ;
+type = "Int" | "Bool" | "ListInt" | "ListBool"
+     | "PairInt" | "OptionInt" | "OptionBool" ;
 scalar_type = "Int" | "Bool" ;
 space = " " | "\t" | "\r" | "\n" ;
 ~~~
@@ -37,7 +38,13 @@ expr = integer | boolean | identifier
 primitive = "add" | "sub" | "mul" | "lt" | "eq" | "and" | "or" | "not"
           | "select_int" | "select_bool" | "affine_sum" | "require_int"
           | "div" | "mod" | "len_int" | "len_bool" | "get_int" | "get_bool"
-          | "push_int" | "push_bool" ;
+          | "push_int" | "push_bool"
+          | "pair_int" | "first_int" | "second_int" | "none_int"
+          | "some_int" | "has_int" | "unwrap_int" | "default_int"
+          | "none_bool" | "some_bool" | "has_bool" | "unwrap_bool"
+          | "default_bool" | "sum_int" | "sort_int" | "unique_int"
+          | "reverse_int" | "count_int" | "index_int" | "min_int"
+          | "max_int" | "all_bool" | "any_bool" ;
 ~~~
 Exactly one body and at most one clause of each contract kind; order arbitrary. Entry exists; function names unique; parameter names unique; no local shadowing; result reserved for postconditions. Primitive/call arity and type constraints enforced after parse. Functions may refer to other functions including themselves. Lists homogeneous; no nested list types. All branches and functions checked even when not executed. See dictionary for type rules.
 
@@ -62,3 +69,6 @@ Eager argument evaluation left to right. Lazy if/assert. Runtime bounds: integer
 
 ## Compilation contract
 The compiler validates the entire program, rejects holes, emits named host functions and fixed control flow plus a small embedded checked primitive runtime. It does not embed an AST evaluator or call another model. The same semantics and module fuel/call counters are compared in differential tests. Generated Python source and CPython bytecode are targets; not native CPU machine code, not verified compilation. The standalone runtime has no language-level file/network operations; CLI reads inputs, prints results.
+
+## Additive data types (v0.7)
+PairInt, OptionInt and OptionBool are first-class function/let/while/fold accumulator values. Constructors and selectors are primitive calls; no generic product/sum declarations or matching yet. Lists remain scalar-only. See data.md for JSON encodings and extra fuel. Old module 0.2 sources preserve semantics; old tools cannot read the new types/primitives.

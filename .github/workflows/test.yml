@@ -22,3 +22,5 @@ jobs:
       - run: python cli.py run examples/factorial.synmt --inputs '{"n":6}'
       - run: python benchmarks/module_text.py
       - run: python benchmarks/compiler_bench.py
+      - run: python benchmarks/data.py
+      - run: python cli.py run examples/lookup.synmt --inputs '{"xs":[5,8,5],"key":8}'
