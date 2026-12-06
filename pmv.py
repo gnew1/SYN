@@ -15,8 +15,10 @@ import select_syn
 import syn_resources
 import generalize
 import guarded
+import import_python
+import compose
 
-VERSION='0.11.0'
+VERSION='0.12.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -134,6 +136,8 @@ def main(argv=None):
     g=sub.add_parser('discover');g.add_argument('file');g.add_argument('--out')
     g=sub.add_parser('dispatch');g.add_argument('file');g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int,default=10000)
     g=sub.add_parser('dispatch-receipt');g.add_argument('id');g.add_argument('--store',required=True);g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int,default=10000)
+    g=sub.add_parser('import-python');g.add_argument('file');g.add_argument('--entry',default='main');g.add_argument('--out',required=True)
+    g=sub.add_parser('compose');g.add_argument('files',nargs='+');g.add_argument('--out',required=True)
     sub.add_parser('grammar');sub.add_parser('demo')
     a=parser.parse_args(argv)
     try:
@@ -144,6 +148,15 @@ def main(argv=None):
             if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
             print(syn_resources.read_text('docs/grammar.md'),end='');return 0
         if a.command=='demo':out(demo());return 0
+        if a.command=='import-python':
+            with open(a.file,'rb') as stream: raw=stream.read(syn.MAX_BYTES+1)
+            if len(raw)>syn.MAX_BYTES:syn.fail('E_SIZE',None,'Python source too large')
+            q=import_python.translate(raw.decode('utf-8'),a.entry)
+            write_new(a.out,as_text(q));out({'created':a.out,'base':module.identity(q)});return 0
+        if a.command=='compose':
+            if not 2<=len(a.files)<=8:syn.fail('E_COMPOSE',None,'2..8 modules required')
+            q,stages=compose.pipeline([cli.read(x) for x in a.files])
+            write_new(a.out,as_text(q));out({'created':a.out,'base':module.identity(q),'stages':stages});return 0
         if a.command=='learn':
             r=generalize.evaluate(a.name,a.domain,cli.read(a.baseline),cli.read(a.candidate),syn.load(a.cases),a.fuel)
             identity=generalize.save(a.store,r)
