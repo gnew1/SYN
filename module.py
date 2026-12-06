@@ -28,7 +28,7 @@ def element_type(t):
 def value_type(x,path):
     text_type=text_value_type(x,path,syn.fail)
     if text_type is not None:return text_type
-    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return x.type
+    if isinstance(x,(sr.RecordValue,sr.VariantValue,sr.CollectionValue)): return x.type
     t=composite_type(x)
     if t is not None: return t
     if type(x) is tuple:
@@ -55,7 +55,7 @@ def value(x,t,path,schemas=None):
     return v
 def external(x,schemas=None):
     if type(x) is bytes:return x.hex()
-    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
+    if isinstance(x,(sr.RecordValue,sr.VariantValue,sr.CollectionValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
     return list(x.items) if isinstance(x,Vector) else external_composite(x)
 
 def need(got,expected,path):
@@ -89,6 +89,7 @@ OPS.update(extension_ops(Vector))
 class Checker:
     def __init__(self,sigs,schemas=None,ops=None):
         self.types=TYPES|set(schemas or {});self.ops=OPS if ops is None else ops
+        self.sequences={n:s['members'][0][1] for n,s in (schemas or {}).items() if s['kind']=='sequence'}
         self.sigs=sigs; self.count=0; self.holes=[]
     def expr(self,e,env,path,depth=0):
         self.count+=1
@@ -136,14 +137,14 @@ class Checker:
             return list_type(a[0])
         if op in ('map','filter'):
             arity(2);ins,ret=getfn(self.sigs,a[0],path)
-            seq=sub(1);t=element_type(seq)
+            seq=sub(1);t=element_type(seq) or self.sequences.get(seq)
             if t is None or ins!=(t,): syn.fail('E_TYPE',path,'function must accept one list element')
             if op=='filter': need(ret,'Bool',path);return seq
             if list_type(ret) is None: syn.fail('E_TYPE',path,'map result must be scalar')
             return list_type(ret)
         if op=='fold':
             arity(3);ins,ret=getfn(self.sigs,a[0],path)
-            acc=sub(1);t=element_type(sub(2))
+            acc=sub(1);seq=sub(2);t=element_type(seq) or self.sequences.get(seq)
             if t is None or ins!=(acc,t) or ret!=acc: syn.fail('E_TYPE',path,'fold function must have signature (accumulator, element) -> accumulator')
             return acc
         if op=='while':
@@ -226,7 +227,7 @@ class Runtime:
         if op=='call': return self.call(a[0],[sub(i) for i in range(1,len(a))],depth+1)
         if op=='op':
             vals=[sub(i) for i in range(1,len(a))]
-            charge=extra_fuel(a[0],vals)
+            charge=extra_fuel(a[0],vals)+sr.collection_fuel(a[0],vals)
             if charge: self.tick(charge,path,depth)
             try: v=self.ops[a[0]][2](*vals)
             except ValueError as exc: syn.fail('E_DOMAIN',path,str(exc))
@@ -242,7 +243,7 @@ class Runtime:
                 if op=='map': ys.append(y)
                 elif y: ys.append(x)
             ret=list_type(self.p['functions'][a[0]]['returns']) if op=='map' else xs.type
-            v=Vector(ret,ys);value_type(v,path);return v
+            v=sr.CollectionValue(ret,tuple(ys)) if op=='filter' and isinstance(xs,sr.CollectionValue) else Vector(ret,ys);value_type(v,path);return v
         if op=='fold':
             acc=sub(1);xs=sub(2)
             for x in xs.items:

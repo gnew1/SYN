@@ -81,3 +81,6 @@ The primitive production additionally accepts the 40 names listed in [stdlib.md]
 
 ## Text and bytes 0.15
 Module type atoms additionally include Text, Bytes, ListText. A JSON quoted string is a Text literal (strict UTF-8, no lone surrogates). The list scalar type also admits Text. Bytes use hex_decode/utf8_encode, not an untyped string coercion. Signatures: [text-bytes.md](text-bytes.md). Graph unchanged.
+
+## Nominal collections 0.18
+Schema declarations additionally admit (sequence NAME ((item TYPE))) and (dictionary NAME ((key TYPE) (value TYPE))) where key is Text or Int. Generated operators empty__, size__, at__, append__, replace__, has__, lookup__, put__, remove__ follow the primitive syntax. See [collections](collections.md).

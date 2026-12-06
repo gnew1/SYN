@@ -1,0 +1,11 @@
+(module update
+  (record Task ((id Text) (progress Int)))
+  (sequence Tasks ((item Task)))
+  (dictionary TaskIndex ((key Text) (value Task)))
+  (record State ((tasks Tasks) (index TaskIndex)))
+  (fn update ((state State) (id Text) (progress Int)) State
+    (requires (and (ascii_id id) (and (le_int 0 progress) (le_int progress 10000))))
+    (body (let task (make__Task id progress)
+      (assert (not (has__TaskIndex (get__State__index state) id))
+        (make__State (append__Tasks (get__State__tasks state) task)
+          (put__TaskIndex (get__State__index state) id task)))))))
