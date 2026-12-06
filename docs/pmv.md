@@ -1,4 +1,4 @@
-# SYN PMV 0.11.0 — portable functional product
+# SYN PMV 0.12.0 — portable functional product
 Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, effects or measured LLM savings yet.
 
 ## Build and run
@@ -50,3 +50,5 @@ New commands learn, registry, evidence, replay, recall and reuse. See [generaliz
 Commands discover, dispatch and dispatch-receipt support the first exact structural rule, with conservative domain guard and budget-aware fallback. See [guarded optimization](guarded.md).
 
 Schema module 0.3 supports bounded nonrecursive nominal records and tagged variants. See [schema modules](schemas.md).
+
+Commands import-python and compose provide restricted deterministic source import and typed module linking. See [interoperability](interoperability.md).
