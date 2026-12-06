@@ -15,3 +15,6 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python benchmarks/incremental.py
       - run: python benchmarks/static.py
+      - run: python module.py run examples/positive-squares.synm --inputs '{"xs":[-3,2,4,0]}'
+      - run: python module.py run examples/factorial.synm --inputs '{"n":6}'
+      - run: python select_syn.py examples/hole.syn --node b --cases examples/hole-cases.json --constants '[1,2,3]'

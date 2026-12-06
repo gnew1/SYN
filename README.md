@@ -3,8 +3,8 @@
 
 New code language for AI and by AI. SYN is an independent Apache-2.0 open-source research language for typed, executable cognitive representations. It seeks fewer tokens, retries, model calls, joules and bytes per correctly solved task. No LLM is required to interpret or execute its supported programs.
 
-## Experimental v0.3 (graph format 0.1)
-The bounded pure DAG kernel supports integers, booleans, typed holes, structured diagnostics, exact affine sums and deterministic execution. The agent layer adds focused context, dictionary lookup by signature, hash-guarded atomic patches, and incremental execution with dependency-based invalidation. Type-preserving edits now check only changed definitions; topology changes rebuild reachability, and hashing still scans the graph. Compact line notation round-trips deterministically. These are engineering mechanisms, not evidence of lower LLM energy. No universal compiler, effects, recursion, formal proof checker or autonomous generalization learner yet.
+## Experimental v0.4 (graph 0.1 + module 0.2)
+The bounded pure DAG kernel supports integers, booleans, typed holes, structured diagnostics, exact affine sums and deterministic execution. The agent layer adds focused context, dictionary lookup by signature, hash-guarded atomic patches, and incremental execution with dependency-based invalidation. Type-preserving edits now check only changed definitions; topology changes rebuild reachability, and hashing still scans the graph. Compact line notation round-trips deterministically. These are engineering mechanisms, not evidence of lower LLM energy. SYN-M adds typed pure functions, bounded recursion and loops, lists, map/filter/fold and runtime contracts. SYN-SELECT searches single-hole candidates deterministically against explicit tests. No universal compiler, effects, formal proof checker or autonomous generalization learner yet.
 
 Python 3.10+, standard library only:
 ```sh
@@ -16,8 +16,10 @@ python agent.py concepts --output Int
 python benchmarks/incremental.py
 python compact.py run examples/affine.synt --inputs '{"n":1000000}'
 python benchmarks/static.py
+python module.py run examples/positive-squares.synm --inputs '{"xs":[-3,2,4,0]}'
+python select_syn.py examples/hole.syn --node b --cases examples/hole-cases.json --constants '[1,2,3]'
 ```
 
-See [compact notation](docs/compact.md), [grammar](docs/spec.md), [dictionary](dictionary.json), [agent protocol](docs/agent-protocol.md), [architecture](docs/architecture.md), [Claude Code integration](CLAUDE.md), and [research/evaluation](docs/evaluation.md).
+See [modules](docs/modules.md), [bounded synthesis](docs/select.md), [compact notation](docs/compact.md), [grammar](docs/spec.md), [dictionary](dictionary.json), [agent protocol](docs/agent-protocol.md), [architecture](docs/architecture.md), [Claude Code integration](CLAUDE.md), and [research/evaluation](docs/evaluation.md).
 
 SYN has no affiliation with Anthropic or OpenAI. Claude Code is an optional development interface, not a dependency. The public design sources are cited in the research notes. No proprietary model code is incorporated.

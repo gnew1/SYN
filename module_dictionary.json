@@ -1,0 +1,91 @@
+{
+  "format": "0.2",
+  "types": [
+    "Int",
+    "Bool",
+    "ListInt",
+    "ListBool"
+  ],
+  "forms": {
+    "const": "bounded scalar literal",
+    "var": "lexical reference",
+    "hole": "unresolved typed expression",
+    "let": "immutable local binding",
+    "if": "lazy typed conditional",
+    "assert": "runtime assertion before value",
+    "op": "typed primitive",
+    "call": "named function invocation",
+    "list": "bounded homogeneous scalar collection",
+    "map": "apply scalar function",
+    "filter": "retain matching elements",
+    "fold": "accumulate with named function",
+    "while": "fuel-bounded typed state transition"
+  },
+  "additional_primitives": {
+    "div": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "domain": "divisor nonzero",
+      "semantics": "floor division"
+    },
+    "mod": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "domain": "divisor nonzero",
+      "semantics": "remainder consistent with floor division"
+    },
+    "len_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Int"
+    },
+    "get_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "Int",
+      "domain": "0 <= index < length"
+    },
+    "push_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "ListInt",
+      "domain": "length < 256"
+    },
+    "len_bool": {
+      "inputs": [
+        "ListBool"
+      ],
+      "output": "Int"
+    },
+    "get_bool": {
+      "inputs": [
+        "ListBool",
+        "Int"
+      ],
+      "output": "Bool",
+      "domain": "0 <= index < length"
+    },
+    "push_bool": {
+      "inputs": [
+        "ListBool",
+        "Bool"
+      ],
+      "output": "ListBool",
+      "domain": "length < 256"
+    }
+  },
+  "inherited_primitives": "dictionary.json; const/input/hole are graph forms, not module primitive names",
+  "effects": [],
+  "status": "implemented"
+}
