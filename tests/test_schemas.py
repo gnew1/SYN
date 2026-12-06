@@ -52,6 +52,11 @@ class Schemas(unittest.TestCase):
     def test_no_global_leak(self):
         parse('(module main (record A ((x Int))) (fn main () A (body (make__A 1))))')
         with self.assertRaises(syn.SynError):parse('(module main (fn main () Int (body (get__A__x 1))))')
+    def test_generalization_schema_identity(self):
+        import generalize
+        a=parse('(module main (record P ((x Int))) (fn main ((v P)) Int (body (get__P__x v))))')
+        b=parse('(module main (record P ((x Bool))) (fn main ((v P)) Int (body 0)))')
+        with self.assertRaises(syn.SynError):generalize.evaluate('different','different schema',a,b,[{'inputs':{'v':{'x':1}},'expected':1}])
     def test_portable(self):
         with tempfile.TemporaryDirectory() as td:
             d=Path(td);app=d/'syn.pyz';app.write_bytes(build_pmv.build())
