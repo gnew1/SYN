@@ -13,8 +13,9 @@ import compact
 import agent
 import select_syn
 import syn_resources
+import generalize
 
-VERSION='0.8.0'
+VERSION='0.9.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -121,6 +122,12 @@ def main(argv=None):
             p.add_argument('--target',required=True);p.add_argument('--cases',required=True)
             p.add_argument('--constants',default='[0,1,true,false]');p.add_argument('--limit',type=int,default=128)
     d=sub.add_parser('dict');d.add_argument('name',nargs='?');d.add_argument('--output',choices=sorted(module.TYPES))
+    g=sub.add_parser('learn');g.add_argument('--store',required=True);g.add_argument('--name',required=True);g.add_argument('--domain',required=True);g.add_argument('--baseline',required=True);g.add_argument('--candidate',required=True);g.add_argument('--cases',required=True);g.add_argument('--fuel',type=int,default=10000)
+    g=sub.add_parser('registry');g.add_argument('--store',required=True);g.add_argument('--output',choices=sorted(module.TYPES))
+    for command in ('evidence','replay','recall','reuse'):
+        g=sub.add_parser(command);g.add_argument('id');g.add_argument('--store',required=True)
+        if command=='recall':g.add_argument('--out',required=True)
+        if command=='reuse':g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int)
     sub.add_parser('grammar');sub.add_parser('demo')
     a=parser.parse_args(argv)
     try:
@@ -131,6 +138,21 @@ def main(argv=None):
             if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
             print(syn_resources.read_text('docs/grammar.md'),end='');return 0
         if a.command=='demo':out(demo());return 0
+        if a.command=='learn':
+            r=generalize.evaluate(a.name,a.domain,cli.read(a.baseline),cli.read(a.candidate),syn.load(a.cases),a.fuel)
+            identity=generalize.save(a.store,r)
+            out({'id':identity,'status':r['status'],'metrics':r['metrics'],'evidence':r['evidence']})
+            return 0 if r['status']=='measured_candidate' else 2
+        if a.command=='registry':out(generalize.list_records(a.store,a.output));return 0
+        if a.command=='evidence':out(generalize.load(a.store,a.id));return 0
+        if a.command=='replay':
+            r=generalize.verify(a.store,a.id);out({'id':a.id,'replayed':True,'status':r['status'],'metrics':r['metrics']});return 0
+        if a.command in ('recall','reuse'):
+            q=generalize.recall(a.store,a.id)
+            if a.command=='recall':
+                write_new(a.out,as_text(q));out({'created':a.out,'receipt':a.id,'candidate_id':module.identity(q)})
+            else:out({'receipt':a.id,'result':run_program(q,parse_json(a.inputs),a.fuel)})
+            return 0
         p=cli.read(a.file);b=cli.backend(p)
         if a.command=='check':out(inspect(p))
         elif a.command=='hash':out({'base':b.identity(p)})
