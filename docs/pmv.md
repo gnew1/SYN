@@ -1,4 +1,4 @@
-# SYN PMV 0.15.0 — portable functional product
+# SYN PMV 0.16.0 — portable functional product
 Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, effects or measured LLM savings yet.
 
 ## Build and run
@@ -58,3 +58,5 @@ Commands state-init, state-read and state-step expose explicit local state persi
 Standard library discovery: dict --library math|logic|collection|sets|algorithm|linear|stats, optionally --output TYPE. See [standard library](stdlib.md).
 
 Text, Bytes and ListText are available; see [text and bytes](text-bytes.md).
+
+import-rust FILE --entry NAME --out NEW: strict checked u64/i64/bool profile; see [Rust import](import-rust.md).

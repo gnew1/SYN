@@ -1,0 +1,9 @@
+# Rust import profile rust-pure-checked-v1
+The frontend accepts a whole file of pure, named, optionally pub functions, u64/i64/bool parameters and returns, explicitly typed immutable let bindings, tail expressions or terminal function-level return (nested return rejected), if/else blocks, calls within the file, decimal literals (optionally u64/i64 suffix), arithmetic + - * / %, integer comparison, Boolean equality/not and lazy &&/||. // comments accepted. No imports, attributes, generics, structs, enums, references, lifetimes, macros, traits, mutation, external calls, loops, pattern matching or asynchronous constructs. Unsupported syntax fails closed; no source is executed during import. Some valid Rust forms are deliberately rejected, including untyped comparison literals without inferred type, trailing commas and shadowing. Numeric semantics match checked-overflow Rust for the accepted subset: inputs bounded to original width, intermediate arithmetic checked, signed division truncates toward zero and remainder follows dividend; division by zero and MIN/-1 reject. Compiler emits existing standalone Python, not Rust machine code. Rust panic vs SYN diagnostic and fuel/depth are different; no unbounded semantic equivalence.
+
+~~~sh
+python pmv.py import-rust examples/checked_rust.rs --entry checked_share --out translated.synmt
+python pmv.py run translated.synmt --inputs '{"amount":12345,"basis":2000}'
+python pmv.py compile translated.synmt --out program.py
+~~~
+The command returns SHA-256 of decoded UTF-8 source and a function-level source map (character offsets/lines). Numeric operations are lowered deterministically with no AI. The test suite compares interpreter/compiled results to Python oracles, and if rustc is installed, to a checked native Rust fixture. No actual proprietary Rust application is claimed imported.

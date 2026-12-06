@@ -72,3 +72,6 @@ Evidence: https://github.com/gnew1/SYN/actions/runs/47685326861 (candidate a0910
 Text, Bytes, ListText, 26 pure operations including exact UTF-8/hex and SHA-256, JSON string literals, schema fields, compiler embedding, abstract fuel and isolated portable tests. Full application acceptance gates recorded. CI passed; merged PR #13. No full application translation, signature/encryption or native backend claim.
 
 Evidence: https://github.com/gnew1/SYN/actions/runs/47686536836 (candidate b710fdfdab69efed5efa73120a05312833361d8a; merge 3e39e3e6d534c04c0a7947ac9011c440f16ade25). 139/139 regression tests, 68/68 portable tests on each Windows/Linux, 200 digest comparisons, literal roundtrips, Unicode and malformed hex/UTF8 rejection, text collection bounds, schema digest and standalone compilation. Both builds syn.pyz SHA-256 b63fd5c1cc2a9ed46a75b5be66f69fb40b289d046fc36e62ca3966bc60dc95b2. 109 primitives, 10 built-in types. Full migration gates remain open; no encrypted vault, signature protocol or universal compiler.
+
+## v0.16 candidate
+Restricted Rust import, checked u64/i64/bool arithmetic, explicit local bindings, conditionals, calls, source identity and function-level source map, portable CLI and native Rust comparison fixture. Pending CI. No full Rust crate/JS import or native SYN target.
