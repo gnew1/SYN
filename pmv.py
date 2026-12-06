@@ -17,8 +17,9 @@ import generalize
 import guarded
 import import_python
 import compose
+import state_cap
 
-VERSION='0.12.0'
+VERSION='0.13.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -138,6 +139,9 @@ def main(argv=None):
     g=sub.add_parser('dispatch-receipt');g.add_argument('id');g.add_argument('--store',required=True);g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int,default=10000)
     g=sub.add_parser('import-python');g.add_argument('file');g.add_argument('--entry',default='main');g.add_argument('--out',required=True)
     g=sub.add_parser('compose');g.add_argument('files',nargs='+');g.add_argument('--out',required=True)
+    g=sub.add_parser('state-init');g.add_argument('file');g.add_argument('--program',required=True);g.add_argument('--value',required=True)
+    g=sub.add_parser('state-read');g.add_argument('file')
+    g=sub.add_parser('state-step');g.add_argument('file');g.add_argument('--program',required=True);g.add_argument('--request',required=True);g.add_argument('--commit',action='store_true');g.add_argument('--expect');g.add_argument('--fuel',type=int,default=10000)
     sub.add_parser('grammar');sub.add_parser('demo')
     a=parser.parse_args(argv)
     try:
@@ -148,6 +152,12 @@ def main(argv=None):
             if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
             print(syn_resources.read_text('docs/grammar.md'),end='');return 0
         if a.command=='demo':out(demo());return 0
+        if a.command=='state-init':
+            out(state_cap.initialize(a.file,cli.read(a.program),parse_json(a.value)));return 0
+        if a.command=='state-read':
+            out(state_cap.read(a.file));return 0
+        if a.command=='state-step':
+            out(state_cap.step(a.file,cli.read(a.program),parse_json(a.request),commit=a.commit,expect=a.expect,fuel=a.fuel));return 0
         if a.command=='import-python':
             with open(a.file,'rb') as stream: raw=stream.read(syn.MAX_BYTES+1)
             if len(raw)>syn.MAX_BYTES:syn.fail('E_SIZE',None,'Python source too large')
