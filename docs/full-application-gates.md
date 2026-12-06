@@ -17,3 +17,5 @@ A real migration must not count an opaque foreign-code payload, stub, or unverif
 0.17 adds a commit-pinned tree inventory and optional partial AST bundle. Per-file import and generated Python syntax check are not application linking, equivalence or acceptance. Product completion remains false.
 
 0.18 adds bounded nominal sequence and dictionary types of structured values. A remains partial (no recursion, streaming or unrestricted polymorphism). Target for hybrid applications: at least 90% of a frozen original first-party code denominator genuinely translated, remaining native adapters explicitly declared; equivalence/product gates independent of coverage.
+
+0.19 adds typed linked SYN applications with explicit host grants and a preliminary original-source byte coverage gate. This is a partial C/D facility; not a sandbox, verified native adapter, semantic coverage or complete deployment. For 90/10 acceptance freeze original first-party source units before migration; verify equivalent translated units and explicitly inventory retained native code. No opaque wrappers counted as translated.
