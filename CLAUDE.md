@@ -1,0 +1,2 @@
+# SYN project instructions for Claude Code
+SYN is model-independent. Work against the executable graph and typed contracts, not invented high-level syntax. Read AGENTS.md for shared workflow. Use the syn-edit skill for focused changes. Default to the smallest sufficient effort; use a larger model or subagent only for a documented independent task with a measurable benefit. Never claim access to hidden model reasoning. Do not upload secrets or publish changes without user authorization. Run deterministic tests before marking a task complete.

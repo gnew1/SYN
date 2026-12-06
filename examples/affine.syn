@@ -1,0 +1,29 @@
+{
+  "syn": "0.1",
+  "nodes": {
+    "n": [
+      "input",
+      "Int"
+    ],
+    "d": [
+      "const",
+      3
+    ],
+    "a": [
+      "const",
+      7
+    ],
+    "b": [
+      "const",
+      -2
+    ],
+    "out": [
+      "affine_sum",
+      "n",
+      "d",
+      "a",
+      "b"
+    ]
+  },
+  "root": "out"
+}

@@ -1,0 +1,170 @@
+{
+  "version": "0.1",
+  "operations": {
+    "add": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Exact bounded integer addition",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "sub": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Exact bounded integer subtraction",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "mul": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Exact bounded integer multiplication",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "lt": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Bool",
+      "meaning": "Integer less-than",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "eq": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Bool",
+      "meaning": "Integer equality",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "and": {
+      "inputs": [
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "meaning": "Eager conjunction",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "or": {
+      "inputs": [
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "meaning": "Eager disjunction",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "not": {
+      "inputs": [
+        "Bool"
+      ],
+      "output": "Bool",
+      "meaning": "Boolean negation",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "select_int": {
+      "inputs": [
+        "Bool",
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Eager select",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "select_bool": {
+      "inputs": [
+        "Bool",
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "meaning": "Eager select",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "affine_sum": {
+      "inputs": [
+        "Int",
+        "Int",
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Sum a*x+b for x in range(0,n,d), n>=0,d>0; k=(n+d-1)//d; a*d*k*(k-1)//2+b*k",
+      "effects": [],
+      "status": "implemented",
+      "level": "P0"
+    },
+    "require_int": {
+      "inputs": [
+        "Bool",
+        "Int"
+      ],
+      "output": "Int",
+      "meaning": "Return value if condition holds, else fail",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "const": {
+      "inputs": [
+        "literal"
+      ],
+      "output": "inferred",
+      "meaning": "Bounded integer or Boolean literal",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "input": {
+      "inputs": [
+        "type"
+      ],
+      "output": "declared",
+      "meaning": "External named parameter, no I/O",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    },
+    "hole": {
+      "inputs": [
+        "type"
+      ],
+      "output": "declared",
+      "meaning": "Typed unresolved placeholder",
+      "effects": [],
+      "status": "implemented",
+      "level": "K"
+    }
+  }
+}

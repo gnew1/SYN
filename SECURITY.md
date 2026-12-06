@@ -1,0 +1,2 @@
+# Security
+Experimental, not a hardened sandbox. Report issues privately to the maintainer via GitHub private vulnerability reporting if enabled. No host eval, network, shell or file operations in the graph kernel. The CLI reads input files, and resource limits are not wall-clock or OS isolation. Do not execute untrusted host code or expose credentials to agents. Hashes are identifiers, not signatures. A valid graph is not proof of intent. Do not use for critical systems without independent audit.

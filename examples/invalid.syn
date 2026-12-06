@@ -1,0 +1,19 @@
+{
+  "syn": "0.1",
+  "nodes": {
+    "a": [
+      "const",
+      21
+    ],
+    "b": [
+      "const",
+      true
+    ],
+    "answer": [
+      "mul",
+      "a",
+      "b"
+    ]
+  },
+  "root": "answer"
+}
