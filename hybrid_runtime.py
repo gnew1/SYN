@@ -18,8 +18,11 @@ def run_app(inputs=None, *, adapters=None, allowed=(), fuel=10000):
     m=Meter(fuel);events=[]
     for step in _APP['steps']:
         n,target,refs=step['id'],step['target'],step['args']
-        args=[vals[r] for r in refs]
         m.tick(1,n,0)
+        if 'when' in step and not vals[step['when']]:
+            vals[n]=vals[step['otherwise']]
+            continue
+        args=[vals[r] for r in refs]
         if step['kind']=='syn':
             vals[n]=_APP_FUNCTIONS[target](m,args,0)
         else:

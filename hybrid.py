@@ -60,7 +60,7 @@ def link(app):
     if not isinstance(steps,list) or not 1<=len(steps)<=128:err('1..128 ordered steps required')
     used=set();pure=0
     for s in steps:
-        if not exact(s,('id','kind','target','args')):err('invalid step')
+        if not (exact(s,('id','kind','target','args')) or exact(s,('id','kind','target','args','when','otherwise'))):err('invalid step')
         n,k,t,args=s['id'],s['kind'],s['target'],s['args']
         if not ident(n) or n in env or not isinstance(t,str) or not isinstance(args,list) or any(not isinstance(a,str) or a not in env for a in args):err('invalid step identity or forward reference',n)
         if k=='syn' and t in exports:
@@ -69,6 +69,10 @@ def link(app):
             c=caps[t];params,ret=tuple(c['inputs']),c['returns'];used.add(t)
         else:err('unknown step kind or target',n)
         if tuple(env[a] for a in args)!=params:err('step signature mismatch',n)
+        if 'when' in s:
+            condition,fallback=s['when'],s['otherwise']
+            if not isinstance(condition,str) or env.get(condition)!='Bool':err('guard must reference an earlier Bool',n)
+            if not isinstance(fallback,str) or env.get(fallback)!=ret:err('fallback must reference an earlier value of return type',n)
         env[n]=ret
     if used!=set(caps):err('unused capability declaration')
     if not isinstance(app['output'],str) or app['output'] not in {s['id'] for s in steps}:err('output must be a step')
