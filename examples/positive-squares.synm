@@ -1,0 +1,146 @@
+{
+  "syn": "0.2",
+  "entry": "main",
+  "functions": {
+    "square": {
+      "params": [
+        [
+          "x",
+          "Int"
+        ]
+      ],
+      "returns": "Int",
+      "body": [
+        "op",
+        "mul",
+        [
+          "var",
+          "x"
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ],
+      "ensures": [
+        [
+          "op",
+          "not",
+          [
+            "op",
+            "lt",
+            [
+              "var",
+              "result"
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ]
+    },
+    "positive": {
+      "params": [
+        [
+          "x",
+          "Int"
+        ]
+      ],
+      "returns": "Bool",
+      "body": [
+        "op",
+        "lt",
+        [
+          "const",
+          0
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    "sum2": {
+      "params": [
+        [
+          "acc",
+          "Int"
+        ],
+        [
+          "x",
+          "Int"
+        ]
+      ],
+      "returns": "Int",
+      "body": [
+        "op",
+        "add",
+        [
+          "var",
+          "acc"
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    "main": {
+      "params": [
+        [
+          "xs",
+          "ListInt"
+        ]
+      ],
+      "returns": "Int",
+      "body": [
+        "let",
+        "positive_values",
+        [
+          "filter",
+          "positive",
+          [
+            "var",
+            "xs"
+          ]
+        ],
+        [
+          "fold",
+          "sum2",
+          [
+            "const",
+            0
+          ],
+          [
+            "map",
+            "square",
+            [
+              "var",
+              "positive_values"
+            ]
+          ]
+        ]
+      ],
+      "ensures": [
+        [
+          "op",
+          "not",
+          [
+            "op",
+            "lt",
+            [
+              "var",
+              "result"
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

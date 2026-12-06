@@ -1,0 +1,90 @@
+{
+  "syn": "0.2",
+  "entry": "factorial",
+  "functions": {
+    "factorial": {
+      "params": [
+        [
+          "n",
+          "Int"
+        ]
+      ],
+      "returns": "Int",
+      "requires": [
+        [
+          "op",
+          "not",
+          [
+            "op",
+            "lt",
+            [
+              "var",
+              "n"
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ],
+      "body": [
+        "if",
+        [
+          "op",
+          "eq",
+          [
+            "var",
+            "n"
+          ],
+          [
+            "const",
+            0
+          ]
+        ],
+        [
+          "const",
+          1
+        ],
+        [
+          "op",
+          "mul",
+          [
+            "var",
+            "n"
+          ],
+          [
+            "call",
+            "factorial",
+            [
+              "op",
+              "sub",
+              [
+                "var",
+                "n"
+              ],
+              [
+                "const",
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "ensures": [
+        [
+          "op",
+          "lt",
+          [
+            "const",
+            0
+          ],
+          [
+            "var",
+            "result"
+          ]
+        ]
+      ]
+    }
+  }
+}
