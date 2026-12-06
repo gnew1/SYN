@@ -1,5 +1,5 @@
 {
-  "version": "0.7",
+  "version": "0.11",
   "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
   "types": {
     "Int": {
@@ -1448,5 +1448,20 @@
       "status": "roadmap family; not an executable keyword",
       "coverage": "unmeasured"
     }
+  },
+  "schema_families": {
+    "format": "0.3",
+    "record": {
+      "declaration": "(record NAME ((FIELD TYPE)...))",
+      "construct": "make__NAME",
+      "access": "get__NAME__FIELD"
+    },
+    "variant": {
+      "declaration": "(variant NAME ((TAG TYPE)...))",
+      "construct": "make__NAME__TAG",
+      "test": "is__NAME__TAG",
+      "extract": "as__NAME__TAG"
+    },
+    "constraints": "nominal acyclic bounded types; schema-specific signatures returned by check; see docs/schemas.md"
   }
 }

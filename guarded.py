@@ -10,7 +10,7 @@ MAX_INT=(1<<256)-1
 def discover(p):
     """Recognize only the complete, contract-free zero-seeded addition fold."""
     report=module.validate(p)
-    if report['holes']:return None
+    if report['holes'] or p.get('syn')!='0.2':return None
     fs=p['functions'];entry=p['entry'];f=fs[entry]
     if len(fs)!=2 or set(f)!={'params','returns','body'} or f['returns']!='Int':
         return None

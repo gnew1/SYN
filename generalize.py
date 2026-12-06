@@ -19,12 +19,12 @@ def canonical(x):
 def digest(x):return hashlib.sha256(canonical(x)).hexdigest()
 def engine():
     return digest({n:hashlib.sha256(syn_resources.read_bytes(n).replace(b'\r\n',b'\n')).hexdigest()
-                   for n in ('syn.py','module.py','data_primitives.py','module_text.py','generalize.py')})
+                   for n in ('syn.py','module.py','data_primitives.py','module_text.py','generalize.py','schema_runtime.py')})
 def signature(p):
     r=module.validate(p)
     if r['holes']:syn.fail('E_HOLE',None,'generalization requires complete module')
     e=p['functions'][p['entry']]
-    return {'params':e['params'],'returns':e['returns']}
+    return {'params':e['params'],'returns':e['returns'],**({'schemas':p['schemas']} if p.get('syn')=='0.3' else {})}
 def outcome(p,inputs,fuel):
     try:
         r=module.execute(p,inputs,fuel)

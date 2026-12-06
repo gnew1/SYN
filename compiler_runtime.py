@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+import schema_runtime as sr
 from data_primitives import COMPOSITE_TYPES, composite_type, decode_composite, external_composite, extension_ops, extra_fuel
 
 class SynError(ValueError):
@@ -21,13 +22,15 @@ class Vector:
     def __init__(self,t,items):
         self.type=t; self.items=tuple(items)
 def value_type(x,path):
+    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return x.type
     t=composite_type(x)
     if t is not None: return t
     if isinstance(x,Vector): return x.type
     if type(x) is bool: return 'Bool'
     if type(x) is int and x.bit_length()<=256: return 'Int'
     fail('E_VALUE',path,'expected Bool or integer of at most 256 bits')
-def value(x,t,path):
+def value(x,t,path,schemas=None):
+    if schemas and t in schemas: return sr.decode_schema(x,t,path,schemas,lambda v,typ,p:value(v,typ,p,schemas),fail)
     if t in COMPOSITE_TYPES: return decode_composite(x,t,path,value,fail)
     if t in ('Int','Bool'):
         if value_type(x,path)!=t: fail('E_TYPE',path,'value type mismatch',expected=t)
@@ -35,7 +38,9 @@ def value(x,t,path):
     if not isinstance(x,list) or len(x)>256:
         fail('E_VALUE',path,'expected bounded JSON array',expected=t)
     return Vector(t,[value(v,t[4:],path) for v in x])
-def external(x): return list(x.items) if isinstance(x,Vector) else external_composite(x)
+def external(x,schemas=None):
+    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
+    return list(x.items) if isinstance(x,Vector) else external_composite(x)
 def affine(n,d,a,b):
     if n<0 or d<=0: raise ValueError('requires n >= 0 and d > 0')
     k=(n+d-1)//d

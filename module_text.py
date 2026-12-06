@@ -61,15 +61,25 @@ def expression(x,path='expr'):
     if op in ('call','list','map','filter','fold'):
         if not args:syn.fail('E_ARITY',path,'missing name or element type')
         return [op,atom(args[0],path),*[ex(i) for i in range(1,len(args))]]
-    if op in module.OPS:
+    if op in module.OPS or op.startswith(('make__','get__','is__','as__')):
         return ['op',op,*[ex(i) for i in range(len(args))]]
     syn.fail('E_OP',path,'unknown source expression',operation=op)
 
 def parse(src):
     tree=parse_tree(src)
     if len(tree)<3 or tree[0]!='module':syn.fail('E_FORMAT',None,'expected (module ENTRY FUNCTION...)')
-    entry=atom(tree[1],'entry');fs={}
+    entry=atom(tree[1],'entry');fs={};schemas={}
     for row in tree[2:]:
+        if isinstance(row,list) and row and row[0] in ('record','variant'):
+            if len(row)!=3 or not isinstance(row[2],list):syn.fail('E_SCHEMA',None,'expected named schema and member pairs')
+            n=atom(row[1],'schema')
+            if n in schemas:syn.fail('E_DUPLICATE',n,'duplicate schema')
+            members=[]
+            for pair in row[2]:
+                if not isinstance(pair,list) or len(pair)!=2:syn.fail('E_SCHEMA',n,'expected member/type pair')
+                members.append([atom(pair[0],n),atom(pair[1],n)])
+            schemas[n]={'kind':row[0],'members':members}
+            continue
         if not isinstance(row,list) or len(row)<5 or row[0]!='fn':
             syn.fail('E_FORMAT',None,'expected (fn NAME PARAMS RETURN CLAUSES...)')
         n=atom(row[1],'function')
@@ -90,7 +100,8 @@ def parse(src):
                 f[k]=expression(es[0],n+'/body')
             else:f[k]=[expression(e,n+'/'+k+'/'+str(i)) for i,e in enumerate(es)]
         fs[n]=f
-    p={'syn':'0.2','functions':fs,'entry':entry}
+    p={'syn':'0.3' if schemas else '0.2','functions':fs,'entry':entry}
+    if schemas:p['schemas']=schemas
     module.validate(p);return p
 
 def emit(e):
@@ -105,6 +116,8 @@ def emit(e):
 def render(p):
     module.validate(p)
     lines=['(module '+p['entry']]
+    for n,s in p.get('schemas',{}).items():
+        lines.append('  ('+s['kind']+' '+n+' ('+' '.join('('+' '.join(pair)+')' for pair in s['members'])+'))')
     for n,f in p['functions'].items():
         params='('+' '.join('('+' '.join(pair)+')' for pair in f['params'])+')'
         lines.append('  (fn '+' '.join([n,params,f['returns']]))

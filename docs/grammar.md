@@ -72,3 +72,6 @@ The compiler validates the entire program, rejects holes, emits named host funct
 
 ## Additive data types (v0.7)
 PairInt, OptionInt and OptionBool are first-class function/let/while/fold accumulator values. Constructors and selectors are primitive calls; no generic product/sum declarations or matching yet. Lists remain scalar-only. See data.md for JSON encodings and extra fuel. Old module 0.2 sources preserve semantics; old tools cannot read the new types/primitives.
+
+## Schema module 0.3
+A module may additionally contain (record NAME ((FIELD TYPE)...)) and (variant NAME ((TAG TYPE)...)) declarations. At least one declaration selects JSON format 0.3. Generated primitive names and nominal type rules are specified in [schemas.md](schemas.md); the prior 0.2 grammar remains valid. Schema names are valid type atoms in signatures and holes; generated operators use the same prefix operation form.
