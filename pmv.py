@@ -14,8 +14,9 @@ import agent
 import select_syn
 import syn_resources
 import generalize
+import guarded
 
-VERSION='0.9.0'
+VERSION='0.10.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -128,6 +129,9 @@ def main(argv=None):
         g=sub.add_parser(command);g.add_argument('id');g.add_argument('--store',required=True)
         if command=='recall':g.add_argument('--out',required=True)
         if command=='reuse':g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int)
+    g=sub.add_parser('discover');g.add_argument('file');g.add_argument('--out')
+    g=sub.add_parser('dispatch');g.add_argument('file');g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int,default=10000)
+    g=sub.add_parser('dispatch-receipt');g.add_argument('id');g.add_argument('--store',required=True);g.add_argument('--inputs',default='{}');g.add_argument('--fuel',type=int,default=10000)
     sub.add_parser('grammar');sub.add_parser('demo')
     a=parser.parse_args(argv)
     try:
@@ -153,6 +157,16 @@ def main(argv=None):
                 write_new(a.out,as_text(q));out({'created':a.out,'receipt':a.id,'candidate_id':module.identity(q)})
             else:out({'receipt':a.id,'result':run_program(q,parse_json(a.inputs),a.fuel)})
             return 0
+        if a.command=='dispatch-receipt':
+            out(guarded.from_receipt(a.store,a.id).run(parse_json(a.inputs),a.fuel));return 0
+        if a.command in ('discover','dispatch'):
+            q=cli.read(a.file);plan=guarded.Plan(q)
+            if a.command=='dispatch':
+                out(plan.run(parse_json(a.inputs),a.fuel));return 0
+            d=plan.description()
+            if d is None:out({'matched':False});return 2
+            if a.out:write_new(a.out,as_text(d['candidate']))
+            out({'matched':True,**d});return 0
         p=cli.read(a.file);b=cli.backend(p)
         if a.command=='check':out(inspect(p))
         elif a.command=='hash':out({'base':b.identity(p)})
