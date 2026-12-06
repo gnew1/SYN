@@ -7,9 +7,9 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parent
 MODULES=('syn.py','module.py','compact.py','module_text.py','cli.py','agent.py','select_syn.py',
-         'compiler.py','compiler_runtime.py','data_primitives.py','syn_resources.py','pmv.py','generalize.py','guarded.py','schema_runtime.py','import_python.py','compose.py','state_cap.py','standard_library.py')
+         'compiler.py','compiler_runtime.py','data_primitives.py','syn_resources.py','pmv.py','generalize.py','guarded.py','schema_runtime.py','import_python.py','compose.py','state_cap.py','standard_library.py','text_bytes.py')
 DATA=('semantic_dictionary.json','dictionary.json','module_dictionary.json','LICENSE','README.md',
-      'docs/grammar.md','docs/dictionary.md','docs/pmv.md','docs/generalizations.md','docs/guarded.md','docs/schemas.md','docs/interoperability.md','docs/state.md','docs/stdlib.md')
+      'docs/grammar.md','docs/dictionary.md','docs/pmv.md','docs/generalizations.md','docs/guarded.md','docs/schemas.md','docs/interoperability.md','docs/state.md','docs/stdlib.md','docs/text-bytes.md','docs/full-application-gates.md')
 def build():
     files={n:(ROOT/n).read_bytes() for n in MODULES+DATA}
     files['__main__.py']=b'import pmv\nraise SystemExit(pmv.main())\n'

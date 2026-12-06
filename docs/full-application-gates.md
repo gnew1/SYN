@@ -1,0 +1,13 @@
+# Full application translation gates
+A real migration must not count an opaque foreign-code payload, stub, or unverified assertion as translated. Public test fixtures are synthetic and contain no proprietary source. Pin each source tree privately by commit; classify every source file as translated, retained external dependency, build/asset data or unsupported. Unknowns block completion.
+
+| Gate | Acceptance |
+|---|---|
+| A Data | Text, bytes, generic lists/maps, recursive records, bounded payload streaming; canonical wire encodings and numeric semantics |
+| B Language | Rust and JavaScript/TypeScript frontends with explicit rejection and source maps; imports/linking, error propagation, generics, lifetimes/ownership, async |
+| C Effects | Scoped capabilities, authenticated identity, native cryptographic providers, transactional encrypted storage, network and platform adapters |
+| D Build | Native/Wasm/platform backends and reproducible dependency closure; single portable semantic package, without embedding opaque source and calling it translation |
+| E Equivalence | Original and translated differential fixtures, negative security and adversarial tests, persistent state/restart and independent wire compatibility |
+| F Product | Clean installation, upgrade/recovery, actual Windows/Android/Web clients, offline and cross-device scenarios, evidence tied to exact source/build |
+
+0.15 implements part of A. All other gates remain open. A host library dependency is acceptable only if explicitly declared and verified as such; it must never be reported as a native SYN translation of its implementation.

@@ -1,4 +1,4 @@
-# SYN PMV 0.14.0 — portable functional product
+# SYN PMV 0.15.0 — portable functional product
 Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, effects or measured LLM savings yet.
 
 ## Build and run
@@ -56,3 +56,5 @@ Commands import-python and compose provide restricted deterministic source impor
 Commands state-init, state-read and state-step expose explicit local state persistence; default preview is read-only, writes require commit plus expected identity. See [state capability](state.md).
 
 Standard library discovery: dict --library math|logic|collection|sets|algorithm|linear|stats, optionally --output TYPE. See [standard library](stdlib.md).
+
+Text, Bytes and ListText are available; see [text and bytes](text-bytes.md).

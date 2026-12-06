@@ -4,7 +4,7 @@ import re
 import syn
 import module
 
-TOKEN=re.compile(r'[ \t\r\n]+|[()]|[A-Za-z_][A-Za-z_0-9]{0,63}|-?(?:0|[1-9][0-9]{0,77})',re.ASCII)
+TOKEN=re.compile(r'"(?:[^"\\\x00-\x1f]|\\["\\/bfnrt]|\\u[0-9a-fA-F]{4})*"|[ \t\r\n]+|[()]|[A-Za-z_][A-Za-z_0-9]{0,63}|-?(?:0|[1-9][0-9]{0,77})',re.ASCII)
 INT=re.compile(r'-?(?:0|[1-9][0-9]{0,77})',re.ASCII)
 MAX_TOKENS=65536
 MAX_NEST=64
@@ -41,6 +41,7 @@ def atom(x,path):
     return x
 def expression(x,path='expr'):
     if isinstance(x,str):
+        if x.startswith('"'):return ['const',json.loads(x)]
         if x in ('true','false'):return ['const',x=='true']
         if INT.fullmatch(x):return ['const',int(x)]
         if module.name(x):return ['var',x]

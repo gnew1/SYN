@@ -7,7 +7,10 @@
     "ListBool",
     "PairInt",
     "OptionInt",
-    "OptionBool"
+    "OptionBool",
+    "Text",
+    "Bytes",
+    "ListText"
   ],
   "forms": {
     "const": "bounded scalar literal",
@@ -643,6 +646,203 @@
       "output": "Bool",
       "semantics": "Ordered Boolean sequence equality.",
       "extra_fuel": "both"
+    },
+    "len_text": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Int",
+      "semantics": "Number of Unicode scalars."
+    },
+    "utf8_len": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Int",
+      "semantics": "UTF-8 byte length."
+    },
+    "eq_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Exact equality without normalization."
+    },
+    "lt_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Unicode scalar lexicographic order."
+    },
+    "concat_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Text",
+      "semantics": "Bounded concatenation."
+    },
+    "slice_text": {
+      "inputs": [
+        "Text",
+        "Int",
+        "Int"
+      ],
+      "output": "Text",
+      "semantics": "Checked half-open scalar indices."
+    },
+    "contains_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Exact substring membership."
+    },
+    "starts_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Exact prefix."
+    },
+    "ends_text": {
+      "inputs": [
+        "Text",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Exact suffix."
+    },
+    "ascii_id": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Restricted portable ASCII identifier, not full GNEW identity validation."
+    },
+    "hex64": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "64 lowercase hex characters."
+    },
+    "utf8_encode": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Bytes",
+      "semantics": "Strict UTF-8 encoding."
+    },
+    "utf8_decode": {
+      "inputs": [
+        "Bytes"
+      ],
+      "output": "Text",
+      "semantics": "Strict UTF-8 decoding."
+    },
+    "hex_encode": {
+      "inputs": [
+        "Bytes"
+      ],
+      "output": "Text",
+      "semantics": "Lowercase hex within Text limit."
+    },
+    "hex_decode": {
+      "inputs": [
+        "Text"
+      ],
+      "output": "Bytes",
+      "semantics": "Even lowercase hex, no whitespace."
+    },
+    "len_bytes": {
+      "inputs": [
+        "Bytes"
+      ],
+      "output": "Int",
+      "semantics": "Octet count."
+    },
+    "eq_bytes": {
+      "inputs": [
+        "Bytes",
+        "Bytes"
+      ],
+      "output": "Bool",
+      "semantics": "Exact equality, not constant time."
+    },
+    "concat_bytes": {
+      "inputs": [
+        "Bytes",
+        "Bytes"
+      ],
+      "output": "Bytes",
+      "semantics": "Bounded byte concatenation."
+    },
+    "slice_bytes": {
+      "inputs": [
+        "Bytes",
+        "Int",
+        "Int"
+      ],
+      "output": "Bytes",
+      "semantics": "Checked half-open byte indices."
+    },
+    "sha256_bytes": {
+      "inputs": [
+        "Bytes"
+      ],
+      "output": "Bytes",
+      "semantics": "SHA-256 of exact bytes; no authentication."
+    },
+    "len_list_text": {
+      "inputs": [
+        "ListText"
+      ],
+      "output": "Int",
+      "semantics": "Number of elements."
+    },
+    "get_text": {
+      "inputs": [
+        "ListText",
+        "Int"
+      ],
+      "output": "Text",
+      "semantics": "Checked zero-based access."
+    },
+    "push_text": {
+      "inputs": [
+        "ListText",
+        "Text"
+      ],
+      "output": "ListText",
+      "semantics": "Append within bounds."
+    },
+    "unique_text": {
+      "inputs": [
+        "ListText"
+      ],
+      "output": "ListText",
+      "semantics": "Distinct values in first occurrence order."
+    },
+    "sort_text": {
+      "inputs": [
+        "ListText"
+      ],
+      "output": "ListText",
+      "semantics": "Unicode scalar lexicographic order."
+    },
+    "contains_list_text": {
+      "inputs": [
+        "ListText",
+        "Text"
+      ],
+      "output": "Bool",
+      "semantics": "Exact membership."
     }
   },
   "inherited_primitives": "dictionary.json; const/input/hole are graph forms, not module primitive names",

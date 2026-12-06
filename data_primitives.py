@@ -1,6 +1,7 @@
 """Shared pure data semantics; also embedded verbatim by the standalone compiler."""
 from collections import namedtuple
 from standard_library import library_ops, library_fuel
+from text_bytes import text_ops, text_fuel, text_value_type, decode_text_value
 
 PairInt = namedtuple('PairInt','first second')
 Option = namedtuple('Option','type present item')
@@ -45,7 +46,7 @@ def extra_fuel(op,vals):
         return n*(max(1,n.bit_length())+1)
     if op in ('sum_int','unique_int','reverse_int','count_int','index_int','min_int','max_int','all_bool','any_bool'):
         return len(vals[0].items)
-    return library_fuel(op,vals)
+    return library_fuel(op,vals)+text_fuel(op,vals)
 
 def extension_ops(Vector):
     return {
@@ -73,4 +74,5 @@ def extension_ops(Vector):
         "all_bool":(("ListBool",),"Bool",lambda xs:all(xs.items)),
         "any_bool":(("ListBool",),"Bool",lambda xs:any(xs.items)),
         **library_ops(Vector,Option),
+        **text_ops(Vector),
     }
