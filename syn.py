@@ -64,37 +64,44 @@ def validate(p):
     if not isinstance(root,str) or root not in nodes: fail('E_ROOT',None,'unknown root')
     types={}; holes=[]; deps={}
     for name,row in nodes.items():
-        if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,63}',name):
-            fail('E_NAME',name,'invalid node name')
-        if not isinstance(row,list) or not row or not isinstance(row[0],str):
-            fail('E_NODE',name,'expected operation array')
-        op,*args=row
-        if op=='const':
-            if len(args)!=1: fail('E_ARITY',name,'const expects one value')
-            types[name]=value_type(args[0],name); deps[name]=[]
-        elif op in ('input','hole'):
-            if len(args)!=1 or not isinstance(args[0],str) or args[0] not in TYPES:
-                fail('E_TYPE',name,'expected Int or Bool')
-            types[name]=args[0]; deps[name]=[]
-            if op=='hole': holes.append(name)
-        else:
-            if op not in OPS: fail('E_OP',name,'unknown operation',operation=op)
-            sig,ret,_=OPS[op]
-            if len(args)!=len(sig): fail('E_ARITY',name,'wrong argument count',expected=len(sig))
-            for i,(ref,t) in enumerate(zip(args,sig)):
-                if not isinstance(ref,str) or ref not in types:
-                    fail('E_REF',name,'reference must name an earlier node',argument=i,reference=ref)
-                if types[ref]!=t:
-                    fail('E_TYPE',name,'argument type mismatch',argument=i,expected=t,received=types[ref],candidates=[k for k,v in types.items() if v==t][:16])
-            types[name]=ret; deps[name]=args
+        t,ds=check_node(name,row,types)
+        types[name]=t; deps[name]=ds
+        if row[0]=='hole': holes.append(name)
+    return make_report(nodes,root,types,holes,deps)
+def check_node(name,row,types,positions=None):
+    """Check one definition; positions restrict lookup to predecessors."""
+    if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,63}',name):
+        fail('E_NAME',name,'invalid node name')
+    if not isinstance(row,list) or not row or not isinstance(row[0],str):
+        fail('E_NODE',name,'expected operation array')
+    op,*args=row
+    if op=='const':
+        if len(args)!=1: fail('E_ARITY',name,'const expects one value')
+        return value_type(args[0],name),[]
+    if op in ('input','hole'):
+        if len(args)!=1 or not isinstance(args[0],str) or args[0] not in TYPES:
+            fail('E_TYPE',name,'expected Int or Bool')
+        return args[0],[]
+    if op not in OPS: fail('E_OP',name,'unknown operation',operation=op)
+    sig,ret,_=OPS[op]
+    if len(args)!=len(sig): fail('E_ARITY',name,'wrong argument count',expected=len(sig))
+    for i,(ref,t) in enumerate(zip(args,sig)):
+        if not isinstance(ref,str) or ref not in types or (positions is not None and positions[ref]>=positions[name]):
+            fail('E_REF',name,'reference must name an earlier node',argument=i,reference=ref)
+        if types[ref]!=t:
+            fail('E_TYPE',name,'argument type mismatch',argument=i,expected=t,received=types[ref],candidates=[k for k,v in types.items() if v==t and (positions is None or positions[k]<positions[name])][:16])
+    return ret,args
+def make_report(nodes,root,types,holes,deps):
     live=set(); work=[root]
     while work:
         name=work.pop()
         if name not in live: live.add(name); work.extend(deps[name])
     return {'types':types,'holes':holes,'live':[n for n in nodes if n in live],'root_type':types[root]}
+def _validated_bytes(p):
+    return json.dumps({'syn':p['syn'],'nodes':p['nodes'],'root':p['root']},separators=(',',':'),ensure_ascii=True).encode()
 def canonical(p):
     validate(p)
-    return json.dumps({'syn':p['syn'],'nodes':p['nodes'],'root':p['root']},separators=(',',':'),ensure_ascii=True).encode()
+    return _validated_bytes(p)
 def identity(p): return hashlib.sha256(canonical(p)).hexdigest()
 def evaluate_node(name,row,values,inputs,types):
     op,*a=row

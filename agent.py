@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import hashlib
 import sys
 import syn
 
@@ -28,6 +29,8 @@ class Session:
         self._report=syn.validate(self._p)
         self._hash=syn.identity(self._p)
         self._reverse=reverse_edges(self._p)
+        self._positions={n:i for i,n in enumerate(self._p['nodes'])}
+        self._deps=dependencies(self._p)
         self._values={}
         self._inputs={}
     def snapshot(self):
@@ -39,7 +42,7 @@ class Session:
         if node not in self._p['nodes']: syn.fail('E_REF',node,'unknown node')
         if type(limit) is not int or not 1<=limit<=64: syn.fail('E_BUDGET',node,'limit must be 1..64')
         ns=self._p['nodes']; ts=self._report['types']
-        parents=dependencies(self._p)[node]
+        parents=self._deps[node]
         users=self._reverse[node]
         names=list(dict.fromkeys([node]+parents+users))[:limit]
         return {'base':self._hash,'target':node,'root_type':self._report['root_type'],
@@ -54,17 +57,31 @@ class Session:
         for n,r in edits.items():
             if n not in q['nodes']: syn.fail('E_REF',n,'unknown edit target')
             q['nodes'][n]=copy.deepcopy(r)
-        report=syn.validate(q)
-        for n in edits:
-            if self._report['types'][n]!=report['types'][n]:
-                syn.fail('E_TYPE',n,'edit must preserve target type',expected=self._report['types'][n])
-        rev=reverse_edges(q)
+        # Existing names, order, root and node types are invariant.
+        # Only changed definitions require signature checks.
+        types=self._report['types']
+        deps=dict(self._deps)
+        holes=set(self._report['holes'])
+        for n in sorted(edits,key=self._positions.__getitem__):
+            t,ds=syn.check_node(n,q['nodes'][n],types,self._positions)
+            if t!=types[n]:
+                syn.fail('E_TYPE',n,'edit must preserve target type',expected=types[n],received=t)
+            deps[n]=ds
+            if q['nodes'][n][0]=='hole': holes.add(n)
+            else: holes.discard(n)
+        topology_changed=any(deps[n]!=self._deps[n] for n in edits)
+        if topology_changed:
+            report=syn.make_report(q['nodes'],q['root'],types,sorted(holes,key=self._positions.__getitem__),deps)
+            rev=reverse_edges(q)
+        else:
+            report={**self._report,'holes':sorted(holes,key=self._positions.__getitem__)}
+            rev=self._reverse
         dirty=downstream(self._reverse,edits)|downstream(rev,edits)
-        # All checks before commit; invalid or stale edits leave the session unchanged.
-        new_hash=syn.identity(q)
-        self._p=q; self._report=report; self._reverse=rev; self._hash=new_hash
+        # Serialization still traverses the graph.
+        new_hash=hashlib.sha256(syn._validated_bytes(q)).hexdigest()
+        self._p=q; self._report=report; self._reverse=rev; self._hash=new_hash; self._deps=deps
         self._values={k:v for k,v in self._values.items() if k not in dirty}
-        return {'base':base,'head':new_hash,'invalidated':len(dirty),'changed':sorted(edits),'holes':report['holes']}
+        return {'base':base,'head':new_hash,'invalidated':len(dirty),'changed':sorted(edits),'holes':report['holes'],'checked':len(edits),'topology_changed':topology_changed}
     def run(self,inputs=None,budget=4096):
         if type(budget) is not int or not 0<=budget<=syn.MAX_NODES: syn.fail('E_BUDGET',None,'budget must be 0..4096 evaluations')
         inputs={} if inputs is None else inputs

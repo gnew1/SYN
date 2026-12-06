@@ -1,0 +1,7 @@
+SYN 0.1
+n = input Int
+d = const 3
+a = const 7
+b = const -2
+out = affine_sum n d a b
+return out
