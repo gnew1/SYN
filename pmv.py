@@ -18,10 +18,11 @@ import guarded
 import import_python
 import import_rust
 import migration
+import hybrid
 import compose
 import state_cap
 
-VERSION='0.18.0'
+VERSION='0.19.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -145,7 +146,9 @@ def main(argv=None):
     g=sub.add_parser('state-init');g.add_argument('file');g.add_argument('--program',required=True);g.add_argument('--value',required=True)
     g=sub.add_parser('state-read');g.add_argument('file')
     g=sub.add_parser('state-step');g.add_argument('file');g.add_argument('--program',required=True);g.add_argument('--request',required=True);g.add_argument('--commit',action='store_true');g.add_argument('--expect');g.add_argument('--fuel',type=int,default=10000)
-    g=sub.add_parser('audit-git');g.add_argument('repository');g.add_argument('--commit',required=True);g.add_argument('--out',required=True);g.add_argument('--include-programs',action='store_true');g.add_argument('--require-code-complete',action='store_true')
+    g=sub.add_parser('audit-git');g.add_argument('repository');g.add_argument('--commit',required=True);g.add_argument('--out',required=True);g.add_argument('--include-programs',action='store_true');g.add_argument('--require-code-complete',action='store_true');g.add_argument('--require-90',action='store_true')
+    g=sub.add_parser('check-app');g.add_argument('file')
+    g=sub.add_parser('compile-app');g.add_argument('file');g.add_argument('--out',required=True)
     sub.add_parser('grammar');sub.add_parser('demo')
     a=parser.parse_args(argv)
     try:
@@ -162,11 +165,16 @@ def main(argv=None):
             out(state_cap.read(a.file));return 0
         if a.command=='state-step':
             out(state_cap.step(a.file,cli.read(a.program),parse_json(a.request),commit=a.commit,expect=a.expect,fuel=a.fuel));return 0
+        if a.command=='check-app':
+            out(hybrid.check(syn.load(a.file)));return 0
+        if a.command=='compile-app':
+            q=syn.load(a.file);source=hybrid.compile_app(q)
+            write_new(a.out,source);out({'created':a.out,**hybrid.check(q)});return 0
         if a.command=='audit-git':
             r=migration.audit(a.repository,a.commit,a.include_programs)
             write_new(a.out,json.dumps(r,ensure_ascii=True,indent=2)+'\n')
-            out({'created':a.out,'commit':r['commit'],'counts':r['counts'],'recognized_code_complete':r['recognized_code_complete'],'product_complete':False})
-            return 2 if a.require_code_complete and not r['recognized_code_complete'] else 0
+            out({'created':a.out,'commit':r['commit'],'counts':r['counts'],'coverage':r['coverage'],'recognized_code_complete':r['recognized_code_complete'],'product_complete':False})
+            return 2 if (a.require_code_complete and not r['recognized_code_complete']) or (a.require_90 and not r['coverage']['syntactic_90_pass']) else 0
         if a.command=='import-rust':
             with open(a.file,'rb') as stream: raw=stream.read(syn.MAX_BYTES+1)
             if len(raw)>syn.MAX_BYTES:syn.fail('E_SIZE',None,'Rust source too large')

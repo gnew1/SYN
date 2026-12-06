@@ -62,3 +62,5 @@ Text, Bytes and ListText are available; see [text and bytes](text-bytes.md).
 import-rust FILE --entry NAME --out NEW: strict checked u64/i64/bool profile; see [Rust import](import-rust.md).
 
 audit-git REPOSITORY --commit SHA --out NEW [--include-programs] [--require-code-complete]: see [migration inventory](migration.md); optional local Git required.
+
+check-app FILE; compile-app FILE --out NEW; audit-git --require-90 (preliminary byte-based gate). See [hybrid applications](hybrid.md).

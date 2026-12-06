@@ -51,6 +51,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_rust_import.py -v
       - run: python -m unittest discover -s tests -p test_migration.py -v
       - run: python -m unittest discover -s tests -p test_collections.py -v
+      - run: python -m unittest discover -s tests -p test_hybrid.py -v
       - run: python build_pmv.py
       - run: python dist/syn.pyz demo
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -87,3 +87,6 @@ Evidence: https://github.com/gnew1/SYN/actions/runs/47687256051 (candidate 41fd3
 Nominal sequences/dictionaries of structured values, generated checked immutable operations, ordered wire representation, sequence fold/filter/map, standalone compiler and portable structured task fixture. CI passed; merged PR #16. No unrestricted generic/recursive data or migration coverage claim.
 
 Evidence: https://github.com/gnew1/SYN/actions/runs/47687956896 (candidate 07106607577058d9ff60d918bc0926e6749a8a9f). Full regression and Windows/Linux portable jobs passed. Six added tests cover 32 record/index updates, nominal types, deterministic dictionary order, typed sequence iteration, invalid data and isolated compilation. No unrestricted recursion or GNEW coverage measurement.
+
+## v0.19 candidate
+Typed single-file hybrid application format, deterministic linking across modules, explicit host capability bindings and grants, standalone compiler, type checks, preliminary 90% original-source-byte migration gate, synthetic host acceptance tests. Pending CI. No native security provider or verified real project coverage claim.

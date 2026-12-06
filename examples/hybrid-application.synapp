@@ -1,0 +1,117 @@
+{
+  "format": "syn-app/1",
+  "modules": {
+    "rules": {
+      "syn": "0.2",
+      "entry": "eligible",
+      "functions": {
+        "eligible": {
+          "params": [
+            [
+              "progress",
+              "Int"
+            ]
+          ],
+          "returns": "Bool",
+          "body": [
+            "op",
+            "eq",
+            [
+              "var",
+              "progress"
+            ],
+            [
+              "const",
+              10000
+            ]
+          ]
+        }
+      }
+    },
+    "decision": {
+      "syn": "0.2",
+      "entry": "approve",
+      "functions": {
+        "approve": {
+          "params": [
+            [
+              "complete",
+              "Bool"
+            ],
+            [
+              "verified",
+              "Bool"
+            ]
+          ],
+          "returns": "Bool",
+          "body": [
+            "op",
+            "and",
+            [
+              "var",
+              "complete"
+            ],
+            [
+              "var",
+              "verified"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "inputs": [
+    [
+      "progress",
+      "Int"
+    ],
+    [
+      "payload",
+      "Bytes"
+    ],
+    [
+      "signature",
+      "Bytes"
+    ]
+  ],
+  "capabilities": {
+    "verify_signature": {
+      "inputs": [
+        "Bytes",
+        "Bytes"
+      ],
+      "returns": "Bool",
+      "charge": 20,
+      "effect": "compute"
+    }
+  },
+  "steps": [
+    {
+      "id": "complete",
+      "kind": "syn",
+      "target": "rules.eligible",
+      "args": [
+        "progress"
+      ]
+    },
+    {
+      "id": "verified",
+      "kind": "host",
+      "target": "verify_signature",
+      "args": [
+        "payload",
+        "signature"
+      ]
+    },
+    {
+      "id": "accepted",
+      "kind": "syn",
+      "target": "decision.approve",
+      "args": [
+        "complete",
+        "verified"
+      ]
+    }
+  ],
+  "output": "accepted"
+}

@@ -3,7 +3,7 @@
 
 New code language for AI and by AI. SYN is an independent Apache-2.0 open-source research language for typed, executable cognitive representations. It seeks fewer tokens, retries, model calls, joules and bytes per correctly solved task. No LLM is required to interpret or execute its supported programs.
 
-## PMV v0.18.0 (graph 0.1 + module 0.2 + schema module 0.3)
+## PMV v0.19.0 (graph 0.1 + module 0.2 + schema module 0.3)
 The bounded pure DAG kernel supports integers, booleans, typed holes, structured diagnostics, exact affine sums and deterministic execution. The agent layer adds focused context, dictionary lookup by signature, hash-guarded atomic patches, and incremental execution with dependency-based invalidation. Type-preserving edits now check only changed definitions; topology changes rebuild reachability, and hashing still scans the graph. Compact line notation round-trips deterministically. These are engineering mechanisms, not evidence of lower LLM energy. SYN-M adds typed pure functions, bounded recursion and loops, lists, map/filter/fold and runtime contracts. SYN-SELECT searches single-hole candidates deterministically against explicit tests. SYN-MT adds a compact prefix module syntax; the unified CLI accepts all four representations without neural translation. Standalone Python compiler supports every implemented graph/module operation; no SYN runtime installation needed for generated files. Adds fixed PairInt/OptionInt/OptionBool, collection algorithms and deterministic resource charging (shared interpreter/compiler semantics). SYN-GM adds local content-addressed measured abstraction receipts, replay, and explicit reuse. SYN-O recognizes a restricted checked fold, executes a sufficient numeric domain guard and selects the faster candidate or original with budget reservation. Schema modules add nominal user-defined records and tagged variants with checked constructors/accessors and standalone compilation. SYN-X imports a strict typed pure Python subset via AST and composes closed modules with checked entry signatures. SYN-CAP adds an explicit local state capability with typed transitions and guarded atomic replacement. No native machine-code backend, unrestricted effects, formal proof checker or autonomous generalization learner yet.
 
 ## Portable PMV (Python 3.10+, standard library only)
@@ -45,3 +45,5 @@ SYN has no affiliation with Anthropic or OpenAI. Claude Code is an optional deve
 [Commit-pinned migration inventory](docs/migration.md).
 
 [Nominal collections](docs/collections.md).
+
+[Hybrid application compiler](docs/hybrid.md).

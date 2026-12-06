@@ -104,9 +104,18 @@ def audit(root,commit,include_programs=False):
                     row['diagnostic_code']=e.diagnostic['code'] if isinstance(e,syn.SynError) else type(e).__name__
         counts[row['status']]=counts.get(row['status'],0)+1
     translated=counts.get('translated_python_syntax_checked',0)
+    code_rows=[r for r in rows if r['status']!='asset_or_build_review_required']
+    code_bytes=sum(r['bytes'] or 0 for r in code_rows)
+    translated_bytes=sum(r['bytes'] or 0 for r in code_rows if r['status']=='translated_python_syntax_checked')
+    # Conservative preliminary proxy; links/submodules with unknown size block the gate.
+    unknown_size=sum(r['bytes'] is None for r in code_rows)
+    coverage={'basis':'original tracked source bytes including comments; excludes provisional asset/build review entries; not verified logical coverage',
+              'source_bytes':code_bytes,'translated_bytes':translated_bytes,'unknown_size_entries':unknown_size,
+              'translated_percent':round(100*translated_bytes/code_bytes,6) if code_bytes else 0,
+              'syntactic_90_pass':code_bytes>0 and unknown_size==0 and translated_bytes*10>=code_bytes*9}
     blockers=sum(v for k,v in counts.items() if k not in ('translated_python_syntax_checked','asset_or_build_review_required'))
     return {'schema':PROFILE,'commit':commit,'files':rows,'counts':counts,
-            'translated_files':translated,'blocking_files':blockers,
+            'translated_files':translated,'blocking_files':blockers,'coverage':coverage,
             'recognized_code_complete':translated>0 and blockers==0,
             'product_complete':False,
             'evidence':'per-file import and generated Python syntax check only; no cross-file linking, assets/build review, equivalence or product acceptance',
