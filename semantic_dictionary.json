@@ -1,5 +1,5 @@
 {
-  "version": "0.14",
+  "version": "0.15",
   "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
   "types": {
     "Int": {
@@ -31,6 +31,18 @@
     "OptionBool": {
       "domain": "tagged absence or one Bool value",
       "encoding": "{\"tag\":\"none\"} or {\"tag\":\"some\",\"value\":boolean}"
+    },
+    "Text": {
+      "domain": "Unicode scalar string, strict UTF-8 <=16384 bytes",
+      "encoding": "JSON string"
+    },
+    "Bytes": {
+      "domain": "immutable <=16384 octets",
+      "encoding": "even lowercase hexadecimal JSON string"
+    },
+    "ListText": {
+      "domain": "0..256 Text values, total UTF-8 <=262144 bytes",
+      "encoding": "JSON array of strings"
     }
   },
   "primitives": {
@@ -2587,6 +2599,836 @@
       "evidence": "executable examples, interpreter/compiler parity and reference tests",
       "pareto": "candidate; coverage unmeasured",
       "status": "implemented"
+    },
+    "len_text": {
+      "id": "syn.primitive.len_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Number of Unicode scalars.",
+      "domain": "Number of Unicode scalars.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(len_text \"é🙂\")",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "utf8_len": {
+      "id": "syn.primitive.utf8_len",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Int"
+      },
+      "semantics": "UTF-8 byte length.",
+      "domain": "UTF-8 byte length.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(utf8_len \"é🙂\")",
+        "result": 6
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "eq_text": {
+      "id": "syn.primitive.eq_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact equality without normalization.",
+      "domain": "Exact equality without normalization.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(eq_text \"é\" \"e\\u0301\")",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "lt_text": {
+      "id": "syn.primitive.lt_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Unicode scalar lexicographic order.",
+      "domain": "Unicode scalar lexicographic order.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(lt_text \"a\" \"b\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "concat_text": {
+      "id": "syn.primitive.concat_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Text"
+      },
+      "semantics": "Bounded concatenation.",
+      "domain": "Bounded concatenation.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(concat_text \"G\" \"NEW\")",
+        "result": "GNEW"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "slice_text": {
+      "id": "syn.primitive.slice_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Int",
+          "Int"
+        ],
+        "output": "Text"
+      },
+      "semantics": "Checked half-open scalar indices.",
+      "domain": "Checked half-open scalar indices.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(slice_text \"GNEW\" 1 4)",
+        "result": "NEW"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "contains_text": {
+      "id": "syn.primitive.contains_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact substring membership.",
+      "domain": "Exact substring membership.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(contains_text \"GNEW\" \"NEW\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "starts_text": {
+      "id": "syn.primitive.starts_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact prefix.",
+      "domain": "Exact prefix.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(starts_text \"GNEW\" \"GN\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "ends_text": {
+      "id": "syn.primitive.ends_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact suffix.",
+      "domain": "Exact suffix.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(ends_text \"GNEW\" \"EW\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "ascii_id": {
+      "id": "syn.primitive.ascii_id",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Restricted portable ASCII identifier, not full GNEW identity validation.",
+      "domain": "Restricted portable ASCII identifier, not full GNEW identity validation.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(ascii_id \"task-1\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "hex64": {
+      "id": "syn.primitive.hex64",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "64 lowercase hex characters.",
+      "domain": "64 lowercase hex characters.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(hex64 \"abc\")",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "utf8_encode": {
+      "id": "syn.primitive.utf8_encode",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Bytes"
+      },
+      "semantics": "Strict UTF-8 encoding.",
+      "domain": "Strict UTF-8 encoding.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(utf8_encode \"é\")",
+        "result": "c3a9"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "utf8_decode": {
+      "id": "syn.primitive.utf8_decode",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes"
+        ],
+        "output": "Text"
+      },
+      "semantics": "Strict UTF-8 decoding.",
+      "domain": "Strict UTF-8 decoding.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(utf8_decode (hex_decode \"c3a9\"))",
+        "result": "é"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "hex_encode": {
+      "id": "syn.primitive.hex_encode",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes"
+        ],
+        "output": "Text"
+      },
+      "semantics": "Lowercase hex within Text limit.",
+      "domain": "Lowercase hex within Text limit.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(hex_encode (hex_decode \"00ff\"))",
+        "result": "00ff"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "hex_decode": {
+      "id": "syn.primitive.hex_decode",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Text"
+        ],
+        "output": "Bytes"
+      },
+      "semantics": "Even lowercase hex, no whitespace.",
+      "domain": "Even lowercase hex, no whitespace.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(hex_decode \"00ff\")",
+        "result": "00ff"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "len_bytes": {
+      "id": "syn.primitive.len_bytes",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Octet count.",
+      "domain": "Octet count.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(len_bytes (hex_decode \"00ff\"))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "eq_bytes": {
+      "id": "syn.primitive.eq_bytes",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes",
+          "Bytes"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact equality, not constant time.",
+      "domain": "Exact equality, not constant time.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(eq_bytes (hex_decode \"01\") (hex_decode \"02\"))",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "concat_bytes": {
+      "id": "syn.primitive.concat_bytes",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes",
+          "Bytes"
+        ],
+        "output": "Bytes"
+      },
+      "semantics": "Bounded byte concatenation.",
+      "domain": "Bounded byte concatenation.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(concat_bytes (hex_decode \"01\") (hex_decode \"02\"))",
+        "result": "0102"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "slice_bytes": {
+      "id": "syn.primitive.slice_bytes",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes",
+          "Int",
+          "Int"
+        ],
+        "output": "Bytes"
+      },
+      "semantics": "Checked half-open byte indices.",
+      "domain": "Checked half-open byte indices.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(slice_bytes (hex_decode \"aabbcc\") 1 3)",
+        "result": "bbcc"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "sha256_bytes": {
+      "id": "syn.primitive.sha256_bytes",
+      "library": "bytes",
+      "signature": {
+        "inputs": [
+          "Bytes"
+        ],
+        "output": "Bytes"
+      },
+      "semantics": "SHA-256 of exact bytes; no authentication.",
+      "domain": "SHA-256 of exact bytes; no authentication.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(sha256_bytes (utf8_encode \"abc\"))",
+        "result": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "len_list_text": {
+      "id": "syn.primitive.len_list_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Number of elements.",
+      "domain": "Number of elements.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(len_list_text (list Text \"a\" \"b\"))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "get_text": {
+      "id": "syn.primitive.get_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText",
+          "Int"
+        ],
+        "output": "Text"
+      },
+      "semantics": "Checked zero-based access.",
+      "domain": "Checked zero-based access.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(get_text (list Text \"a\" \"b\") 1)",
+        "result": "b"
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "push_text": {
+      "id": "syn.primitive.push_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText",
+          "Text"
+        ],
+        "output": "ListText"
+      },
+      "semantics": "Append within bounds.",
+      "domain": "Append within bounds.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(push_text (list Text \"a\") \"b\")",
+        "result": [
+          "a",
+          "b"
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "unique_text": {
+      "id": "syn.primitive.unique_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText"
+        ],
+        "output": "ListText"
+      },
+      "semantics": "Distinct values in first occurrence order.",
+      "domain": "Distinct values in first occurrence order.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(unique_text (list Text \"a\" \"b\" \"a\"))",
+        "result": [
+          "a",
+          "b"
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "sort_text": {
+      "id": "syn.primitive.sort_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText"
+        ],
+        "output": "ListText"
+      },
+      "semantics": "Unicode scalar lexicographic order.",
+      "domain": "Unicode scalar lexicographic order.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(sort_text (list Text \"b\" \"a\"))",
+        "result": [
+          "a",
+          "b"
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "contains_list_text": {
+      "id": "syn.primitive.contains_list_text",
+      "library": "text",
+      "signature": {
+        "inputs": [
+          "ListText",
+          "Text"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact membership.",
+      "domain": "Exact membership.; bounded typed values",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "extra_fuel": "1 + conservative input text/byte work; sort scaled by list length bit length",
+      "example": {
+        "source": "(contains_list_text (list Text \"a\" \"b\") \"b\")",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples and differential tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
     }
   },
   "forms": {
@@ -2870,6 +3712,36 @@
       "median_floor_int",
       "variance_floor_int",
       "span_int"
+    ],
+    "text": [
+      "len_text",
+      "eq_text",
+      "lt_text",
+      "concat_text",
+      "slice_text",
+      "contains_text",
+      "starts_text",
+      "ends_text",
+      "ascii_id",
+      "hex64",
+      "len_list_text",
+      "get_text",
+      "push_text",
+      "unique_text",
+      "sort_text",
+      "contains_list_text"
+    ],
+    "bytes": [
+      "utf8_len",
+      "utf8_encode",
+      "utf8_decode",
+      "hex_encode",
+      "hex_decode",
+      "len_bytes",
+      "eq_bytes",
+      "concat_bytes",
+      "slice_bytes",
+      "sha256_bytes"
     ]
   }
 }

@@ -1,0 +1,5 @@
+(module commitment
+  (record Commitment ((identifier Text) (digest Bytes)))
+  (fn commitment ((identifier Text) (payload Text)) Commitment
+    (requires (ascii_id identifier))
+    (body (make__Commitment identifier (sha256_bytes (utf8_encode payload))))))

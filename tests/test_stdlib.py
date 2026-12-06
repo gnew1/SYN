@@ -8,8 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class Library(unittest.TestCase):
     def test_inventory(self):
         d=pmv.inventory();names=[n for group in d['libraries'].values() for n in group]
-        self.assertEqual(len(names),40);self.assertEqual(len(set(names)),40)
-        self.assertEqual(len(module.OPS),83)
+        self.assertEqual(len(names),66);self.assertEqual(len(set(names)),66)
+        self.assertEqual(len(module.OPS),109)
         for fam,ns in d['libraries'].items():
             self.assertEqual({x['name'] for x in pmv.find_concepts(library=fam)['concepts']},set(ns))
     def test_math_reference(self):

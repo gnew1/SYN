@@ -7,9 +7,9 @@ import re
 import sys
 import syn
 import schema_runtime as sr
-from data_primitives import COMPOSITE_TYPES, composite_type, decode_composite, external_composite, extension_ops, extra_fuel
+from data_primitives import COMPOSITE_TYPES, composite_type, decode_composite, external_composite, extension_ops, extra_fuel, text_value_type, decode_text_value
 
-TYPES = frozenset(('Int','Bool','ListInt','ListBool')) | COMPOSITE_TYPES
+TYPES = frozenset(('Int','Bool','ListInt','ListBool','Text','Bytes','ListText')) | COMPOSITE_TYPES
 MAX_LIST=256
 MAX_DEPTH=48
 MAX_RUNTIME_DEPTH=100
@@ -22,10 +22,12 @@ def name(x):
     return isinstance(x,str) and re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]{0,63}',x) is not None
 def valid_type(x): return isinstance(x,str) and x in TYPES
 def list_type(t):
-    return 'List'+t if t in ('Int','Bool') else None
+    return 'List'+t if t in ('Int','Bool','Text') else None
 def element_type(t):
-    return t[4:] if t in ('ListInt','ListBool') else None
+    return t[4:] if t in ('ListInt','ListBool','ListText') else None
 def value_type(x,path):
+    text_type=text_value_type(x,path,syn.fail)
+    if text_type is not None:return text_type
     if isinstance(x,(sr.RecordValue,sr.VariantValue)): return x.type
     t=composite_type(x)
     if t is not None: return t
@@ -39,6 +41,7 @@ class Vector:
     def __init__(self,t,items):
         self.type=t; self.items=tuple(items)
 def value(x,t,path,schemas=None):
+    if t in ('Text','Bytes'):return decode_text_value(x,t,path,syn.fail)
     if schemas and t in schemas: return sr.decode_schema(x,t,path,schemas,lambda v,typ,p:value(v,typ,p,schemas),syn.fail)
     if t in COMPOSITE_TYPES: return decode_composite(x,t,path,value,syn.fail)
     if t in ('Int','Bool'):
@@ -47,8 +50,11 @@ def value(x,t,path,schemas=None):
         return x
     if not isinstance(x,list) or len(x)>MAX_LIST:
         syn.fail('E_VALUE',path,'expected bounded JSON array',expected=t)
-    return Vector(t,[value(v,element_type(t),path) for v in x])
+    v=Vector(t,[value(v,t[4:],path) for v in x])
+    if t=='ListText':text_value_type(v,path,syn.fail)
+    return v
 def external(x,schemas=None):
+    if type(x) is bytes:return x.hex()
     if isinstance(x,(sr.RecordValue,sr.VariantValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
     return list(x.items) if isinstance(x,Vector) else external_composite(x)
 
@@ -99,7 +105,7 @@ class Checker:
             if len(a)-start!=len(types): syn.fail('E_ARITY',path,'wrong argument count',expected=len(types))
             for i,t in enumerate(types,start): need(sub(i),t,path+'/'+str(i+1))
         if op=='const':
-            arity(1);return syn.value_type(a[0],path)
+            arity(1);return value_type(a[0],path) if type(a[0]) is str else syn.value_type(a[0],path)
         if op=='var':
             arity(1)
             if not name(a[0]) or a[0] not in env: syn.fail('E_REF',path,'unknown variable',reference=a[0])
@@ -124,7 +130,7 @@ class Checker:
             if not a: syn.fail('E_ARITY',path,'missing function name')
             ins,ret=getfn(self.sigs,a[0],path);args(1,ins);return ret
         if op=='list':
-            if not a or not isinstance(a[0],str) or a[0] not in ('Int','Bool') or len(a)-1>MAX_LIST:
+            if not a or not isinstance(a[0],str) or a[0] not in ('Int','Bool','Text') or len(a)-1>MAX_LIST:
                 syn.fail('E_TYPE',path,'invalid bounded list constructor')
             for i in range(1,len(a)): need(sub(i),a[0],path)
             return list_type(a[0])
@@ -227,7 +233,7 @@ class Runtime:
             need(value_type(v,path),self.ops[a[0]][1],path);return v
         if op=='list':
             self.tick(len(a)-1,path,depth)
-            return Vector(list_type(a[0]),[sub(i) for i in range(1,len(a))])
+            v=Vector(list_type(a[0]),[sub(i) for i in range(1,len(a))]);value_type(v,path);return v
         if op in ('map','filter'):
             xs=sub(1);ys=[]
             for x in xs.items:
@@ -236,7 +242,7 @@ class Runtime:
                 if op=='map': ys.append(y)
                 elif y: ys.append(x)
             ret=list_type(self.p['functions'][a[0]]['returns']) if op=='map' else xs.type
-            return Vector(ret,ys)
+            v=Vector(ret,ys);value_type(v,path);return v
         if op=='fold':
             acc=sub(1);xs=sub(2)
             for x in xs.items:

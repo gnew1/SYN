@@ -78,3 +78,6 @@ A module may additionally contain (record NAME ((FIELD TYPE)...)) and (variant N
 
 ## Standard library 0.14
 The primitive production additionally accepts the 40 names listed in [stdlib.md](stdlib.md) and semantic_dictionary.json. Existing operation syntax and types are unchanged; each signature is enforced by the module checker. Graph 0.1 is unchanged.
+
+## Text and bytes 0.15
+Module type atoms additionally include Text, Bytes, ListText. A JSON quoted string is a Text literal (strict UTF-8, no lone surrogates). The list scalar type also admits Text. Bytes use hex_decode/utf8_encode, not an untyped string coercion. Signatures: [text-bytes.md](text-bytes.md). Graph unchanged.

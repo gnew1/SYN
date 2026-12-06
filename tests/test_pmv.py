@@ -41,7 +41,7 @@ class PMV(unittest.TestCase):
                 r=subprocess.run([sys.executable,'-I',str(app),*args],cwd=d,capture_output=True,encoding='utf-8',timeout=30)
                 self.assertEqual(r.returncode,code,r.stderr+r.stdout);return r
             def result(*args):return json.loads(cmd(*args).stdout)
-            self.assertIn('0.14.0',cmd('--version').stdout)
+            self.assertIn('0.15.0',cmd('--version').stdout)
             self.assertTrue(result('demo')['ok'])
             self.assertEqual(result('dict','sum_int')['name'],'sum_int')
             grammar=cmd('grammar').stdout
