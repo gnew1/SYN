@@ -1,5 +1,5 @@
 {
-  "version": "0.11",
+  "version": "0.14",
   "scope": "complete inventory of implemented graph 0.1 and module 0.2; not universal",
   "types": {
     "Int": {
@@ -1235,6 +1235,1358 @@
       "evidence": "executable specification; dictionary examples and regression tests",
       "pareto": "P0-candidate (coverage unmeasured)",
       "status": "implemented"
+    },
+    "abs_int": {
+      "id": "syn.primitive.abs_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Absolute magnitude.",
+      "domain": "Absolute magnitude.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(abs_int -7)",
+        "result": 7
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "sign_int": {
+      "id": "syn.primitive.sign_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "-1, 0 or 1 according to sign.",
+      "domain": "-1, 0 or 1 according to sign.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(sign_int -7)",
+        "result": -1
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "min2_int": {
+      "id": "syn.primitive.min2_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Smaller of two integers.",
+      "domain": "Smaller of two integers.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(min2_int 7 3)",
+        "result": 3
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "max2_int": {
+      "id": "syn.primitive.max2_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Larger of two integers.",
+      "domain": "Larger of two integers.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(max2_int 7 3)",
+        "result": 7
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "clamp_int": {
+      "id": "syn.primitive.clamp_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Clamp x to inclusive [lo,hi]; lo <= hi.",
+      "domain": "Clamp x to inclusive [lo,hi]; lo <= hi.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(clamp_int 12 0 10)",
+        "result": 10
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "gcd_int": {
+      "id": "syn.primitive.gcd_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Nonnegative greatest common divisor; gcd(0,0)=0.",
+      "domain": "Nonnegative greatest common divisor; gcd(0,0)=0.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "512",
+      "example": {
+        "source": "(gcd_int -18 24)",
+        "result": 6
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "lcm_int": {
+      "id": "syn.primitive.lcm_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Nonnegative least common multiple; zero if either input zero.",
+      "domain": "Nonnegative least common multiple; zero if either input zero.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "512",
+      "example": {
+        "source": "(lcm_int 6 8)",
+        "result": 24
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "isqrt_int": {
+      "id": "syn.primitive.isqrt_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Floor square root; x >= 0.",
+      "domain": "Floor square root; x >= 0.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "256",
+      "example": {
+        "source": "(isqrt_int 20)",
+        "result": 4
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "pow_int": {
+      "id": "syn.primitive.pow_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Exact integer power; exponent in 0..256; 0^0=1.",
+      "domain": "Exact integer power; exponent in 0..256; 0^0=1.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "512",
+      "example": {
+        "source": "(pow_int 2 10)",
+        "result": 1024
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "factorial_int": {
+      "id": "syn.primitive.factorial_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Exact factorial; n in 0..256, final Int bound applies.",
+      "domain": "Exact factorial; n in 0..256, final Int bound applies.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "256",
+      "example": {
+        "source": "(factorial_int 6)",
+        "result": 720
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "choose_int": {
+      "id": "syn.primitive.choose_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Binomial coefficient; 0 <= k <= n <= 256.",
+      "domain": "Binomial coefficient; 0 <= k <= n <= 256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "256",
+      "example": {
+        "source": "(choose_int 10 3)",
+        "result": 120
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "powmod_int": {
+      "id": "syn.primitive.powmod_int",
+      "library": "math",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int",
+          "Int"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Modular exponentiation; exponent >= 0, modulus > 0.",
+      "domain": "Modular exponentiation; exponent >= 0, modulus > 0.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "1024",
+      "example": {
+        "source": "(powmod_int 7 13 11)",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "even_int": {
+      "id": "syn.primitive.even_int",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "True for even integer.",
+      "domain": "True for even integer.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(even_int -4)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "le_int": {
+      "id": "syn.primitive.le_int",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Integer less than or equal.",
+      "domain": "Integer less than or equal.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(le_int 3 3)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "xor_bool": {
+      "id": "syn.primitive.xor_bool",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exclusive OR.",
+      "domain": "Exclusive OR.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(xor_bool true true)",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "implies_bool": {
+      "id": "syn.primitive.implies_bool",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Material implication; eager arguments.",
+      "domain": "Material implication; eager arguments.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(implies_bool true false)",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "eq_bool": {
+      "id": "syn.primitive.eq_bool",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "Bool",
+          "Bool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Boolean equality.",
+      "domain": "Boolean equality.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "0",
+      "example": {
+        "source": "(eq_bool false false)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "range_int": {
+      "id": "syn.primitive.range_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Half-open increasing range [start,stop); 0 <= stop-start <= 256.",
+      "domain": "Half-open increasing range [start,stop); 0 <= stop-start <= 256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "range",
+      "example": {
+        "source": "(range_int -2 2)",
+        "result": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "repeat_int": {
+      "id": "syn.primitive.repeat_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "Int",
+          "Int"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Repeat value n times; n in 0..256.",
+      "domain": "Repeat value n times; n in 0..256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "repeat",
+      "example": {
+        "source": "(repeat_int 7 3)",
+        "result": [
+          7,
+          7,
+          7
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "concat_int": {
+      "id": "syn.primitive.concat_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Concatenate; combined length <= 256.",
+      "domain": "Concatenate; combined length <= 256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(concat_int (list Int 1 2) (list Int 3))",
+        "result": [
+          1,
+          2,
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "slice_int": {
+      "id": "syn.primitive.slice_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int",
+          "Int"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Half-open slice; 0 <= start <= stop <= length.",
+      "domain": "Half-open slice; 0 <= start <= stop <= length.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(slice_int (list Int 1 2 3) 1 3)",
+        "result": [
+          2,
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "contains_int": {
+      "id": "syn.primitive.contains_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Exact membership.",
+      "domain": "Exact membership.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(contains_int (list Int 2 4) 4)",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "equal_list_int": {
+      "id": "syn.primitive.equal_list_int",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Ordered sequence equality.",
+      "domain": "Ordered sequence equality.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(equal_list_int (list Int 1 2) (list Int 2 1))",
+        "result": false
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "union_int": {
+      "id": "syn.primitive.union_int",
+      "library": "sets",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Distinct union in first occurrence order; result <= 256.",
+      "domain": "Distinct union in first occurrence order; result <= 256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(union_int (list Int 3 1) (list Int 1 2))",
+        "result": [
+          3,
+          1,
+          2
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "intersect_int": {
+      "id": "syn.primitive.intersect_int",
+      "library": "sets",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Distinct intersection in first input order.",
+      "domain": "Distinct intersection in first input order.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(intersect_int (list Int 3 1 3) (list Int 3 2))",
+        "result": [
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "difference_int": {
+      "id": "syn.primitive.difference_int",
+      "library": "sets",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Distinct first-input members absent from second, in first occurrence order.",
+      "domain": "Distinct first-input members absent from second, in first occurrence order.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(difference_int (list Int 3 1 3) (list Int 1))",
+        "result": [
+          3
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "subset_int": {
+      "id": "syn.primitive.subset_int",
+      "library": "sets",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Set inclusion, ignoring multiplicity.",
+      "domain": "Set inclusion, ignoring multiplicity.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(subset_int (list Int 1 1) (list Int 2 1))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "sorted_int": {
+      "id": "syn.primitive.sorted_int",
+      "library": "algorithm",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Nondecreasing order; true for empty list.",
+      "domain": "Nondecreasing order; true for empty list.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(sorted_int (list Int 1 1 2))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "binary_index_int": {
+      "id": "syn.primitive.binary_index_int",
+      "library": "algorithm",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "Int"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "First index in sorted input or absence; rejects unsorted input; validates order in O(n).",
+      "domain": "First index in sorted input or absence; rejects unsorted input; validates order in O(n).; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "search",
+      "example": {
+        "source": "(binary_index_int (list Int 1 3 3 5) 3)",
+        "result": {
+          "tag": "some",
+          "value": 1
+        }
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "prefix_sum_int": {
+      "id": "syn.primitive.prefix_sum_int",
+      "library": "algorithm",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "ListInt"
+      },
+      "semantics": "Inclusive checked prefix sums; rejects overflow at any prefix.",
+      "domain": "Inclusive checked prefix sums; rejects overflow at any prefix.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(prefix_sum_int (list Int 3 -1 4))",
+        "result": [
+          3,
+          2,
+          6
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "dot_int": {
+      "id": "syn.primitive.dot_int",
+      "library": "linear",
+      "signature": {
+        "inputs": [
+          "ListInt",
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Exact dot product; equal lengths; final Int bound, not intermediate checks.",
+      "domain": "Exact dot product; equal lengths; final Int bound, not intermediate checks.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(dot_int (list Int 1 2) (list Int 3 4))",
+        "result": 11
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "sum_squares_int": {
+      "id": "syn.primitive.sum_squares_int",
+      "library": "linear",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Exact sum of squares; final Int bound.",
+      "domain": "Exact sum of squares; final Int bound.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(sum_squares_int (list Int -2 3))",
+        "result": 13
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "mean_floor_int": {
+      "id": "syn.primitive.mean_floor_int",
+      "library": "stats",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "Floor of exact arithmetic mean; absent for empty list.",
+      "domain": "Floor of exact arithmetic mean; absent for empty list.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(mean_floor_int (list Int -2 1))",
+        "result": {
+          "tag": "some",
+          "value": -1
+        }
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "median_floor_int": {
+      "id": "syn.primitive.median_floor_int",
+      "library": "stats",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "OptionInt"
+      },
+      "semantics": "Median, floor of midpoint for even length; absent for empty list.",
+      "domain": "Median, floor of midpoint for even length; absent for empty list.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "sort",
+      "example": {
+        "source": "(median_floor_int (list Int 1 4))",
+        "result": {
+          "tag": "some",
+          "value": 2
+        }
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "variance_floor_int": {
+      "id": "syn.primitive.variance_floor_int",
+      "library": "stats",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Floor of exact population variance; nonempty list; final Int bound.",
+      "domain": "Floor of exact population variance; nonempty list; final Int bound.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(variance_floor_int (list Int 1 3 5))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "span_int": {
+      "id": "syn.primitive.span_int",
+      "library": "stats",
+      "signature": {
+        "inputs": [
+          "ListInt"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Maximum minus minimum; nonempty list; final Int bound.",
+      "domain": "Maximum minus minimum; nonempty list; final Int bound.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(span_int (list Int -3 8 1))",
+        "result": 11
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "count_true": {
+      "id": "syn.primitive.count_true",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "ListBool"
+        ],
+        "output": "Int"
+      },
+      "semantics": "Number of true values.",
+      "domain": "Number of true values.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(count_true (list Bool true false true))",
+        "result": 2
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "concat_bool": {
+      "id": "syn.primitive.concat_bool",
+      "library": "collection",
+      "signature": {
+        "inputs": [
+          "ListBool",
+          "ListBool"
+        ],
+        "output": "ListBool"
+      },
+      "semantics": "Concatenate Boolean sequences; combined length <= 256.",
+      "domain": "Concatenate Boolean sequences; combined length <= 256.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(concat_bool (list Bool false) (list Bool true))",
+        "result": [
+          false,
+          true
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "not_list_bool": {
+      "id": "syn.primitive.not_list_bool",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "ListBool"
+        ],
+        "output": "ListBool"
+      },
+      "semantics": "Elementwise Boolean negation.",
+      "domain": "Elementwise Boolean negation.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "n",
+      "example": {
+        "source": "(not_list_bool (list Bool true false))",
+        "result": [
+          false,
+          true
+        ]
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
+    },
+    "equal_list_bool": {
+      "id": "syn.primitive.equal_list_bool",
+      "library": "logic",
+      "signature": {
+        "inputs": [
+          "ListBool",
+          "ListBool"
+        ],
+        "output": "Bool"
+      },
+      "semantics": "Ordered Boolean sequence equality.",
+      "domain": "Ordered Boolean sequence equality.; exact typed arguments and bounded result.",
+      "errors": [
+        "E_DOMAIN",
+        "E_VALUE",
+        "E_FUEL"
+      ],
+      "evaluation": "eager left to right",
+      "effects": [],
+      "complexity": "bounded operation; see abstract work charge",
+      "extra_fuel": "both",
+      "example": {
+        "source": "(equal_list_bool (list Bool true) (list Bool true))",
+        "result": true
+      },
+      "formats": [
+        "module-0.2",
+        "module-0.3"
+      ],
+      "evidence": "executable examples, interpreter/compiler parity and reference tests",
+      "pareto": "candidate; coverage unmeasured",
+      "status": "implemented"
     }
   },
   "forms": {
@@ -1463,5 +2815,61 @@
       "extract": "as__NAME__TAG"
     },
     "constraints": "nominal acyclic bounded types; schema-specific signatures returned by check; see docs/schemas.md"
+  },
+  "libraries": {
+    "math": [
+      "abs_int",
+      "sign_int",
+      "min2_int",
+      "max2_int",
+      "clamp_int",
+      "gcd_int",
+      "lcm_int",
+      "isqrt_int",
+      "pow_int",
+      "factorial_int",
+      "choose_int",
+      "powmod_int"
+    ],
+    "logic": [
+      "even_int",
+      "le_int",
+      "xor_bool",
+      "implies_bool",
+      "eq_bool",
+      "count_true",
+      "not_list_bool",
+      "equal_list_bool"
+    ],
+    "collection": [
+      "range_int",
+      "repeat_int",
+      "concat_int",
+      "slice_int",
+      "contains_int",
+      "equal_list_int",
+      "concat_bool"
+    ],
+    "sets": [
+      "union_int",
+      "intersect_int",
+      "difference_int",
+      "subset_int"
+    ],
+    "algorithm": [
+      "sorted_int",
+      "binary_index_int",
+      "prefix_sum_int"
+    ],
+    "linear": [
+      "dot_int",
+      "sum_squares_int"
+    ],
+    "stats": [
+      "mean_floor_int",
+      "median_floor_int",
+      "variance_floor_int",
+      "span_int"
+    ]
   }
 }

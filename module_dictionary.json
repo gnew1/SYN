@@ -294,6 +294,355 @@
       "domain": "all typed inputs",
       "semantics": "At least one element true; false for empty list",
       "extra_fuel": "n"
+    },
+    "abs_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Absolute magnitude.",
+      "extra_fuel": "0"
+    },
+    "sign_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "-1, 0 or 1 according to sign.",
+      "extra_fuel": "0"
+    },
+    "min2_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Smaller of two integers.",
+      "extra_fuel": "0"
+    },
+    "max2_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Larger of two integers.",
+      "extra_fuel": "0"
+    },
+    "clamp_int": {
+      "inputs": [
+        "Int",
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Clamp x to inclusive [lo,hi]; lo <= hi.",
+      "extra_fuel": "0"
+    },
+    "gcd_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Nonnegative greatest common divisor; gcd(0,0)=0.",
+      "extra_fuel": "512"
+    },
+    "lcm_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Nonnegative least common multiple; zero if either input zero.",
+      "extra_fuel": "512"
+    },
+    "isqrt_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Floor square root; x >= 0.",
+      "extra_fuel": "256"
+    },
+    "pow_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Exact integer power; exponent in 0..256; 0^0=1.",
+      "extra_fuel": "512"
+    },
+    "factorial_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Exact factorial; n in 0..256, final Int bound applies.",
+      "extra_fuel": "256"
+    },
+    "choose_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Binomial coefficient; 0 <= k <= n <= 256.",
+      "extra_fuel": "256"
+    },
+    "powmod_int": {
+      "inputs": [
+        "Int",
+        "Int",
+        "Int"
+      ],
+      "output": "Int",
+      "semantics": "Modular exponentiation; exponent >= 0, modulus > 0.",
+      "extra_fuel": "1024"
+    },
+    "even_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "Bool",
+      "semantics": "True for even integer.",
+      "extra_fuel": "0"
+    },
+    "le_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "Bool",
+      "semantics": "Integer less than or equal.",
+      "extra_fuel": "0"
+    },
+    "xor_bool": {
+      "inputs": [
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "semantics": "Exclusive OR.",
+      "extra_fuel": "0"
+    },
+    "implies_bool": {
+      "inputs": [
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "semantics": "Material implication; eager arguments.",
+      "extra_fuel": "0"
+    },
+    "eq_bool": {
+      "inputs": [
+        "Bool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "semantics": "Boolean equality.",
+      "extra_fuel": "0"
+    },
+    "range_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "ListInt",
+      "semantics": "Half-open increasing range [start,stop); 0 <= stop-start <= 256.",
+      "extra_fuel": "range"
+    },
+    "repeat_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "ListInt",
+      "semantics": "Repeat value n times; n in 0..256.",
+      "extra_fuel": "repeat"
+    },
+    "concat_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "semantics": "Concatenate; combined length <= 256.",
+      "extra_fuel": "both"
+    },
+    "slice_int": {
+      "inputs": [
+        "ListInt",
+        "Int",
+        "Int"
+      ],
+      "output": "ListInt",
+      "semantics": "Half-open slice; 0 <= start <= stop <= length.",
+      "extra_fuel": "n"
+    },
+    "contains_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "Bool",
+      "semantics": "Exact membership.",
+      "extra_fuel": "n"
+    },
+    "equal_list_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "Bool",
+      "semantics": "Ordered sequence equality.",
+      "extra_fuel": "both"
+    },
+    "union_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "semantics": "Distinct union in first occurrence order; result <= 256.",
+      "extra_fuel": "both"
+    },
+    "intersect_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "semantics": "Distinct intersection in first input order.",
+      "extra_fuel": "both"
+    },
+    "difference_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "semantics": "Distinct first-input members absent from second, in first occurrence order.",
+      "extra_fuel": "both"
+    },
+    "subset_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "Bool",
+      "semantics": "Set inclusion, ignoring multiplicity.",
+      "extra_fuel": "both"
+    },
+    "sorted_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Bool",
+      "semantics": "Nondecreasing order; true for empty list.",
+      "extra_fuel": "n"
+    },
+    "binary_index_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "OptionInt",
+      "semantics": "First index in sorted input or absence; rejects unsorted input; validates order in O(n).",
+      "extra_fuel": "search"
+    },
+    "prefix_sum_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "semantics": "Inclusive checked prefix sums; rejects overflow at any prefix.",
+      "extra_fuel": "n"
+    },
+    "dot_int": {
+      "inputs": [
+        "ListInt",
+        "ListInt"
+      ],
+      "output": "Int",
+      "semantics": "Exact dot product; equal lengths; final Int bound, not intermediate checks.",
+      "extra_fuel": "both"
+    },
+    "sum_squares_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Int",
+      "semantics": "Exact sum of squares; final Int bound.",
+      "extra_fuel": "n"
+    },
+    "mean_floor_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "OptionInt",
+      "semantics": "Floor of exact arithmetic mean; absent for empty list.",
+      "extra_fuel": "n"
+    },
+    "median_floor_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "OptionInt",
+      "semantics": "Median, floor of midpoint for even length; absent for empty list.",
+      "extra_fuel": "sort"
+    },
+    "variance_floor_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Int",
+      "semantics": "Floor of exact population variance; nonempty list; final Int bound.",
+      "extra_fuel": "n"
+    },
+    "span_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Int",
+      "semantics": "Maximum minus minimum; nonempty list; final Int bound.",
+      "extra_fuel": "n"
+    },
+    "count_true": {
+      "inputs": [
+        "ListBool"
+      ],
+      "output": "Int",
+      "semantics": "Number of true values.",
+      "extra_fuel": "n"
+    },
+    "concat_bool": {
+      "inputs": [
+        "ListBool",
+        "ListBool"
+      ],
+      "output": "ListBool",
+      "semantics": "Concatenate Boolean sequences; combined length <= 256.",
+      "extra_fuel": "both"
+    },
+    "not_list_bool": {
+      "inputs": [
+        "ListBool"
+      ],
+      "output": "ListBool",
+      "semantics": "Elementwise Boolean negation.",
+      "extra_fuel": "n"
+    },
+    "equal_list_bool": {
+      "inputs": [
+        "ListBool",
+        "ListBool"
+      ],
+      "output": "Bool",
+      "semantics": "Ordered Boolean sequence equality.",
+      "extra_fuel": "both"
     }
   },
   "inherited_primitives": "dictionary.json; const/input/hole are graph forms, not module primitive names",

@@ -75,3 +75,6 @@ PairInt, OptionInt and OptionBool are first-class function/let/while/fold accumu
 
 ## Schema module 0.3
 A module may additionally contain (record NAME ((FIELD TYPE)...)) and (variant NAME ((TAG TYPE)...)) declarations. At least one declaration selects JSON format 0.3. Generated primitive names and nominal type rules are specified in [schemas.md](schemas.md); the prior 0.2 grammar remains valid. Schema names are valid type atoms in signatures and holes; generated operators use the same prefix operation form.
+
+## Standard library 0.14
+The primitive production additionally accepts the 40 names listed in [stdlib.md](stdlib.md) and semantic_dictionary.json. Existing operation syntax and types are unchanged; each signature is enforced by the module checker. Graph 0.1 is unchanged.

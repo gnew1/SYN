@@ -1,0 +1,5 @@
+(module summary
+  (record Stats ((count Int) (sum Int) (mean OptionInt) (median OptionInt) (variance Int)))
+  (fn summary ((xs ListInt)) Stats
+    (requires (lt 0 (len_int xs)))
+    (body (make__Stats (len_int xs) (sum_int xs) (mean_floor_int xs) (median_floor_int xs) (variance_floor_int xs)))))
