@@ -127,7 +127,9 @@ def main(argv=None):
         if a.command=='init':
             module_text.parse(TEMPLATE);write_new(a.file,TEMPLATE);out({'created':a.file});return 0
         if a.command=='dict':out(find_concepts(a.name,a.output));return 0
-        if a.command=='grammar':print(syn_resources.read_text('docs/grammar.md'),end='');return 0
+        if a.command=='grammar':
+            if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
+            print(syn_resources.read_text('docs/grammar.md'),end='');return 0
         if a.command=='demo':out(demo());return 0
         p=cli.read(a.file);b=cli.backend(p)
         if a.command=='check':out(inspect(p))

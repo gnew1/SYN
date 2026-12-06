@@ -38,13 +38,15 @@ class PMV(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             d=Path(td);app=d/'syn.pyz';app.write_bytes(build_pmv.build())
             def cmd(*args,code=0):
-                r=subprocess.run([sys.executable,'-I',str(app),*args],cwd=d,capture_output=True,text=True,timeout=30)
+                r=subprocess.run([sys.executable,'-I',str(app),*args],cwd=d,capture_output=True,encoding='utf-8',timeout=30)
                 self.assertEqual(r.returncode,code,r.stderr+r.stdout);return r
             def result(*args):return json.loads(cmd(*args).stdout)
             self.assertIn('0.8.0',cmd('--version').stdout)
             self.assertTrue(result('demo')['ok'])
             self.assertEqual(result('dict','sum_int')['name'],'sum_int')
-            self.assertIn('lexical',cmd('grammar').stdout)
+            grammar=cmd('grammar').stdout
+            self.assertIn('lexical',grammar)
+            self.assertIn('\u0393',grammar)
             result('init','main.synmt')
             original=(d/'main.synmt').read_bytes()
             cmd('init','main.synmt',code=1);self.assertEqual((d/'main.synmt').read_bytes(),original)
