@@ -88,5 +88,7 @@ Nominal sequences/dictionaries of structured values, generated checked immutable
 
 Evidence: https://github.com/gnew1/SYN/actions/runs/47687956896 (candidate 07106607577058d9ff60d918bc0926e6749a8a9f). Full regression and Windows/Linux portable jobs passed. Six added tests cover 32 record/index updates, nominal types, deterministic dictionary order, typed sequence iteration, invalid data and isolated compilation. No unrestricted recursion or GNEW coverage measurement.
 
-## v0.19 candidate
-Typed single-file hybrid application format, deterministic linking across modules, explicit host capability bindings and grants, standalone compiler, type checks, preliminary 90% original-source-byte migration gate, synthetic host acceptance tests. Pending CI. No native security provider or verified real project coverage claim.
+## v0.19 integrated
+Typed single-file hybrid application format, deterministic linking across modules, explicit host capability bindings and grants, standalone compiler, type checks, preliminary 90% original-source-byte migration gate, synthetic host acceptance tests. CI passed; merged PR #17. No native security provider or verified real project coverage claim.
+
+Evidence: https://github.com/gnew1/SYN/actions/runs/47688250396 (candidate 904c731790e5c7033b2562f08d110bdc20004768). 163 regression tests passed; portable jobs green on Windows and Linux. Typed linked pure modules, explicit host bindings and grants, rejected invalid graphs, result type enforcement, isolated compiled app and byte-gate fixture. No actual 90% migration proof, sandbox, external security implementation or product acceptance.
