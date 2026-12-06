@@ -51,13 +51,15 @@ class Parser:
     def enter(self):
         self.depth+=1
         if self.depth>48:err('source nesting limit',self.offset())
-    def block(self):
+    def block(self,allow_return=False):
         self.enter();self.expect('{');rows=[]
         while self.accept('let'):
             n=self.ident();self.expect(':');t=self.typ();self.expect('=')
             v=self.expr();self.expect(';');rows.append((n,t,v))
             if len(rows)>32:err('too many local bindings',self.offset())
-        returned=self.accept('return');tail=self.expr()
+        returned=self.accept('return')
+        if returned and not allow_return:err('nested return is not supported',self.offset())
+        tail=self.expr()
         if returned:self.expect(';')
         self.expect('}');self.depth-=1
         return ('block',rows,tail)
@@ -87,8 +89,13 @@ class Parser:
                         self.expect(',')
                 left=('call',n,args)
             else:left=('var',n)
+        comparison=False
         while PREC.get(self.peek(),0)>=min_prec:
-            op=self.take();right=self.expr(PREC[op]+1);left=('bin',op,left,right)
+            op=self.take()
+            if PREC[op]==3:
+                if comparison:err('chained comparison is not supported',self.offset())
+                comparison=True
+            right=self.expr(PREC[op]+1);left=('bin',op,left,right)
         self.depth-=1;return left
     def parse(self):
         fs={};locations={}
@@ -101,7 +108,7 @@ class Parser:
                     k=self.ident();self.expect(':');params.append([k,self.typ()])
                     if self.accept(')'):break
                     self.expect(',')
-            self.expect('->');ret=self.typ();body=self.block()
+            self.expect('->');ret=self.typ();body=self.block(allow_return=True)
             fs[n]=(params,ret,body);locations[n]={'offset':pos,'line':self.source.count('\n',0,pos)+1}
             if len(fs)>100:err('function limit',pos)
         return fs,locations

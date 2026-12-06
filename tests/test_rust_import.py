@@ -50,7 +50,7 @@ class RustImport(unittest.TestCase):
                   'fn main()->u64 { external(1) }','fn main()->u64 { 18446744073709551616u64 }',
                   'fn main()->u64 { -1 }','fn main()->u64 { 1; 2 }','fn main()->u64 { 1u64 as u64 }',
                   'fn main(x:i64)->u64 { x }','fn main()->bool { 1 < 2 }','fn main()->u64 { loop {} }',
-                  'fn main()->u64 { 0x10 }','#[test] fn main()->bool { true }'):
+                  'fn main()->u64 { 0x10 }','#[test] fn main()->bool { true }', 'fn main(x:bool)->u64 { let y:u64=if x { return 1; } else { 2 }; y+1 }', 'fn main(a:bool,b:bool)->bool { a==b==true }'):
             with self.assertRaises(syn.SynError,msg=s):program(s)
     def test_native_reference(self):
         rustc=shutil.which('rustc')
