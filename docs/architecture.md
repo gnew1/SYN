@@ -10,3 +10,6 @@ Exact cache -> existing rule -> composition -> bounded symbolic search -> small 
 
 ## Roadmap
 S01 finite pure kernel: implemented. S02 agent interface and local repair: initial implementation. S03 incremental evaluation: initial implementation, incremental static signature verification for type-preserving edits implemented; full graph hashing remains. S04 bounded typed module functions, lists, loops and recursion implemented; unrestricted general computation and effect system not claimed; S05 effects/capabilities; S06 structural import/export; S07 deterministic standalone Python lowering implemented; native/Wasm lowering pending; S08 content store/binary codec; S09 measured generalization discovery; S10 adaptive Pareto routing; S11 constrained generation; S12 physical energy; S13 language coverage; S14 self-hosting/federation. All future items require tests and evidence. No universal translation or energy savings claim.
+
+## v0.7 data extension
+Fixed immutable product PairInt and tagged scalar options, collection generalizations and explicit abstract work charging. Shared data primitive implementation embedded in standalone output. User-defined record/variant declarations and pattern matching remain future work; measured generalizations need broader held-out benchmarks.

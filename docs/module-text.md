@@ -26,3 +26,5 @@ python cli.py text examples/factorial.synm
 python cli.py hash examples/factorial.synmt
 ~~~
 The unified CLI also accepts graph JSON 0.1 and compact graph SYN-T. JSON and text output are projections of the same versioned representation. Module semantics and graph semantics are distinct; they are not yet fully interchangeable. Module fuel is optional; graph execution retains its existing bound. This syntax is smaller in the supplied examples, but model token counts and model accuracy remain unmeasured.
+
+The v0.7 additive vocabulary uses the same prefix grammar. PairInt, OptionInt and OptionBool may appear as function parameter/return types. See [data.md](data.md).

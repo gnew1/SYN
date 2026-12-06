@@ -1,4 +1,4 @@
-# SYN semantic dictionary v0.6
+# SYN semantic dictionary v0.7
 
 Normative executable inventory; see [machine-readable dictionary](../semantic_dictionary.json). All primitives are pure, eager and statically typed. Complexity describes the operation, not a measured energy cost. No unimplemented concept is advertised as executable.
 
@@ -116,3 +116,37 @@ Normative executable inventory; see [machine-readable dictionary](../semantic_di
 
 ## Declarations, bounds, and planned families
 See the JSON inventory and [formal grammar](grammar.md). Runtime pre/postconditions are not mathematical proof. Pareto levels are labels for investigation, not measured 80% coverage.
+
+## Data extensions v0.7
+
+- **PairInt**: immutable product of two Int fields, first and second; JSON object with exactly first and second.
+- **OptionInt**: tagged absence or one Int value; {"tag":"none"} or {"tag":"some","value":integer}.
+- **OptionBool**: tagged absence or one Bool value; {"tag":"none"} or {"tag":"some","value":boolean}.
+
+| Operation | Signature | Semantics | Example → result |
+|---|---|---|---|
+| `pair_int` | (Int, Int) → PairInt | Construct immutable pair with named first and second fields | `(pair_int 3 7)` → `{"first":3,"second":7}` |
+| `first_int` | (PairInt) → Int | Read first field | `(first_int (pair_int 3 7))` → `3` |
+| `second_int` | (PairInt) → Int | Read second field | `(second_int (pair_int 3 7))` → `7` |
+| `none_int` | () → OptionInt | Construct absent integer | `(none_int)` → `{"tag":"none"}` |
+| `some_int` | (Int) → OptionInt | Construct present integer | `(some_int 0)` → `{"tag":"some","value":0}` |
+| `has_int` | (OptionInt) → Bool | Check whether integer is present | `(has_int (some_int 0))` → `true` |
+| `unwrap_int` | (OptionInt) → Int | Return contained integer; fail on absence | `(unwrap_int (some_int 8))` → `8` |
+| `default_int` | (OptionInt, Int) → Int | Present integer or supplied fallback; both arguments eager | `(default_int (none_int) 9)` → `9` |
+| `none_bool` | () → OptionBool | Construct absent Boolean | `(none_bool)` → `{"tag":"none"}` |
+| `some_bool` | (Bool) → OptionBool | Construct present Boolean, including false | `(some_bool false)` → `{"tag":"some","value":false}` |
+| `has_bool` | (OptionBool) → Bool | Check whether Boolean is present | `(has_bool (some_bool false))` → `true` |
+| `unwrap_bool` | (OptionBool) → Bool | Return contained Boolean; fail on absence | `(unwrap_bool (some_bool false))` → `false` |
+| `default_bool` | (OptionBool, Bool) → Bool | Present Boolean or supplied fallback; both arguments eager | `(default_bool (none_bool) true)` → `true` |
+| `sum_int` | (ListInt) → Int | Exact mathematical sum; check final result magnitude, not intermediate prefixes | `(sum_int (list Int 4 -2 7))` → `9` |
+| `sort_int` | (ListInt) → ListInt | Ascending sort preserving multiplicities | `(sort_int (list Int 3 1 3 -2))` → `[-2,1,3,3]` |
+| `unique_int` | (ListInt) → ListInt | Remove duplicates preserving first occurrence order | `(unique_int (list Int 3 1 3 -2))` → `[3,1,-2]` |
+| `reverse_int` | (ListInt) → ListInt | Reverse order without changing input | `(reverse_int (list Int 3 1 -2))` → `[-2,1,3]` |
+| `count_int` | (ListInt, Int) → Int | Count exact integer occurrences | `(count_int (list Int 3 1 3) 3)` → `2` |
+| `index_int` | (ListInt, Int) → OptionInt | First zero-based index or absence | `(index_int (list Int 3 1 3) 1)` → `{"tag":"some","value":1}` |
+| `min_int` | (ListInt) → OptionInt | Minimum or absence for empty list | `(min_int (list Int))` → `{"tag":"none"}` |
+| `max_int` | (ListInt) → OptionInt | Maximum or absence for empty list | `(max_int (list Int -5 -2))` → `{"tag":"some","value":-2}` |
+| `all_bool` | (ListBool) → Bool | All elements true; true for empty list | `(all_bool (list Bool))` → `true` |
+| `any_bool` | (ListBool) → Bool | At least one element true; false for empty list | `(any_bool (list Bool false true))` → `true` |
+
+See [data semantics](data.md) for precise resource charging and restrictions.

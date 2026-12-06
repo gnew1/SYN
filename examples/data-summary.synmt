@@ -1,0 +1,3 @@
+(module summary
+  (fn summary ((xs ListInt)) PairInt
+    (body (pair_int (sum_int xs) (len_int (unique_int xs))))))

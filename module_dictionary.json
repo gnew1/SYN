@@ -4,7 +4,10 @@
     "Int",
     "Bool",
     "ListInt",
-    "ListBool"
+    "ListBool",
+    "PairInt",
+    "OptionInt",
+    "OptionBool"
   ],
   "forms": {
     "const": "bounded scalar literal",
@@ -83,6 +86,214 @@
       ],
       "output": "ListBool",
       "domain": "length < 256"
+    },
+    "pair_int": {
+      "inputs": [
+        "Int",
+        "Int"
+      ],
+      "output": "PairInt",
+      "domain": "all typed inputs",
+      "semantics": "Construct immutable pair with named first and second fields",
+      "extra_fuel": "0"
+    },
+    "first_int": {
+      "inputs": [
+        "PairInt"
+      ],
+      "output": "Int",
+      "domain": "all typed inputs",
+      "semantics": "Read first field",
+      "extra_fuel": "0"
+    },
+    "second_int": {
+      "inputs": [
+        "PairInt"
+      ],
+      "output": "Int",
+      "domain": "all typed inputs",
+      "semantics": "Read second field",
+      "extra_fuel": "0"
+    },
+    "none_int": {
+      "inputs": [],
+      "output": "OptionInt",
+      "domain": "all typed inputs",
+      "semantics": "Construct absent integer",
+      "extra_fuel": "0"
+    },
+    "some_int": {
+      "inputs": [
+        "Int"
+      ],
+      "output": "OptionInt",
+      "domain": "all typed inputs",
+      "semantics": "Construct present integer",
+      "extra_fuel": "0"
+    },
+    "has_int": {
+      "inputs": [
+        "OptionInt"
+      ],
+      "output": "Bool",
+      "domain": "all typed inputs",
+      "semantics": "Check whether integer is present",
+      "extra_fuel": "0"
+    },
+    "unwrap_int": {
+      "inputs": [
+        "OptionInt"
+      ],
+      "output": "Int",
+      "domain": "tag is some",
+      "semantics": "Return contained integer; fail on absence",
+      "extra_fuel": "0"
+    },
+    "default_int": {
+      "inputs": [
+        "OptionInt",
+        "Int"
+      ],
+      "output": "Int",
+      "domain": "all typed inputs",
+      "semantics": "Present integer or supplied fallback; both arguments eager",
+      "extra_fuel": "0"
+    },
+    "none_bool": {
+      "inputs": [],
+      "output": "OptionBool",
+      "domain": "all typed inputs",
+      "semantics": "Construct absent Boolean",
+      "extra_fuel": "0"
+    },
+    "some_bool": {
+      "inputs": [
+        "Bool"
+      ],
+      "output": "OptionBool",
+      "domain": "all typed inputs",
+      "semantics": "Construct present Boolean, including false",
+      "extra_fuel": "0"
+    },
+    "has_bool": {
+      "inputs": [
+        "OptionBool"
+      ],
+      "output": "Bool",
+      "domain": "all typed inputs",
+      "semantics": "Check whether Boolean is present",
+      "extra_fuel": "0"
+    },
+    "unwrap_bool": {
+      "inputs": [
+        "OptionBool"
+      ],
+      "output": "Bool",
+      "domain": "tag is some",
+      "semantics": "Return contained Boolean; fail on absence",
+      "extra_fuel": "0"
+    },
+    "default_bool": {
+      "inputs": [
+        "OptionBool",
+        "Bool"
+      ],
+      "output": "Bool",
+      "domain": "all typed inputs",
+      "semantics": "Present Boolean or supplied fallback; both arguments eager",
+      "extra_fuel": "0"
+    },
+    "sum_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "Int",
+      "domain": "final magnitude <= 2^256-1",
+      "semantics": "Exact mathematical sum; check final result magnitude, not intermediate prefixes",
+      "extra_fuel": "n"
+    },
+    "sort_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "domain": "all typed inputs",
+      "semantics": "Ascending sort preserving multiplicities",
+      "extra_fuel": "n*(max(1,bit_length(n))+1)"
+    },
+    "unique_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "domain": "all typed inputs",
+      "semantics": "Remove duplicates preserving first occurrence order",
+      "extra_fuel": "n"
+    },
+    "reverse_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "ListInt",
+      "domain": "all typed inputs",
+      "semantics": "Reverse order without changing input",
+      "extra_fuel": "n"
+    },
+    "count_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "Int",
+      "domain": "all typed inputs",
+      "semantics": "Count exact integer occurrences",
+      "extra_fuel": "n"
+    },
+    "index_int": {
+      "inputs": [
+        "ListInt",
+        "Int"
+      ],
+      "output": "OptionInt",
+      "domain": "all typed inputs",
+      "semantics": "First zero-based index or absence",
+      "extra_fuel": "n"
+    },
+    "min_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "OptionInt",
+      "domain": "all typed inputs",
+      "semantics": "Minimum or absence for empty list",
+      "extra_fuel": "n"
+    },
+    "max_int": {
+      "inputs": [
+        "ListInt"
+      ],
+      "output": "OptionInt",
+      "domain": "all typed inputs",
+      "semantics": "Maximum or absence for empty list",
+      "extra_fuel": "n"
+    },
+    "all_bool": {
+      "inputs": [
+        "ListBool"
+      ],
+      "output": "Bool",
+      "domain": "all typed inputs",
+      "semantics": "All elements true; true for empty list",
+      "extra_fuel": "n"
+    },
+    "any_bool": {
+      "inputs": [
+        "ListBool"
+      ],
+      "output": "Bool",
+      "domain": "all typed inputs",
+      "semantics": "At least one element true; false for empty list",
+      "extra_fuel": "n"
     }
   },
   "inherited_primitives": "dictionary.json; const/input/hole are graph forms, not module primitive names",

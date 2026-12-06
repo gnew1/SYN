@@ -31,3 +31,6 @@ python module.py run examples/positive-squares.synm --inputs '{"xs":[-3,2,4,0]}'
 python module.py run examples/factorial.synm --inputs '{"n":6}'
 ~~~
 See module_dictionary.json for grammar forms and added primitives. Inherited graph primitives use dictionary.json.
+
+## v0.7 additive extensions
+Types additionally include PairInt, OptionInt and OptionBool, with constructors, selectors and collection algorithms defined in [data.md](data.md). Scalar list constraints unchanged. New primitives use the existing typed op expression and compact primitive-call syntax. Additional work charges are listed in the semantic dictionary. Existing module 0.2 programs retain prior behavior.
