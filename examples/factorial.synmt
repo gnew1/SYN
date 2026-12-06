@@ -1,0 +1,6 @@
+(module factorial
+  (fn factorial ((n Int)) Int
+    (requires (not (lt n 0)))
+    (ensures (lt 0 result))
+    (body (if (eq n 0) 1 (mul n (call factorial (sub n 1))))))
+)
