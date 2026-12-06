@@ -92,3 +92,6 @@ Evidence: https://github.com/gnew1/SYN/actions/runs/47687956896 (candidate 07106
 Typed single-file hybrid application format, deterministic linking across modules, explicit host capability bindings and grants, standalone compiler, type checks, preliminary 90% original-source-byte migration gate, synthetic host acceptance tests. CI passed; merged PR #17. No native security provider or verified real project coverage claim.
 
 Evidence: https://github.com/gnew1/SYN/actions/runs/47688250396 (candidate 904c731790e5c7033b2562f08d110bdc20004768). 163 regression tests passed; portable jobs green on Windows and Linux. Typed linked pure modules, explicit host bindings and grants, rejected invalid graphs, result type enforcement, isolated compiled app and byte-gate fixture. No actual 90% migration proof, sandbox, external security implementation or product acceptance.
+
+## v0.20 candidate
+Typed conditional application steps with prior Boolean guard and exact-type fallback; false guards skip host/pure calls, retain explicit static capability preflight. Three regression tests. Pending CI. No GNEW migration coverage change established. Private baseline audit 47688351100 previously failed before execution twice; no logs or artifact.

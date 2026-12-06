@@ -48,6 +48,32 @@ class Hybrid(unittest.TestCase):
         for edit in edits:
             a=app();edit(a)
             with self.assertRaises(syn.SynError):hybrid.compile_app(a)
+    def test_guarded_host(self):
+        a=app();a['inputs'].append(['denied','Bool'])
+        a['steps'][1].update(when='complete',otherwise='denied')
+        ns=compiled(a);calls=[]
+        def fixture(*args):calls.append(args);return True
+        kw={'adapters':{'verify_signature':fixture},'allowed':['verify_signature']}
+        inp={'progress':1,'payload':'61','signature':'62','denied':False}
+        x=ns['run_app'](inp,**kw)
+        self.assertFalse(x['value']);self.assertEqual(calls,[]);self.assertEqual(x['capabilities_called'],[])
+        y=ns['run_app']({**inp,'progress':10000},**kw)
+        self.assertTrue(y['value']);self.assertEqual(len(calls),1)
+        self.assertGreater(y['fuel_used'],x['fuel_used'])
+        with self.assertRaises(ns['SynError']):ns['run_app'](inp)
+    def test_guard_validation(self):
+        for guard,fallback in [('progress','denied'),('accepted','denied'),('complete','payload'),('complete','verified'),([], 'denied')]:
+            a=app();a['inputs'].append(['denied','Bool']);a['steps'][1].update(when=guard,otherwise=fallback)
+            with self.assertRaises(syn.SynError):hybrid.compile_app(a)
+        a=app();a['steps'][1]['when']='complete'
+        with self.assertRaises(syn.SynError):hybrid.compile_app(a)
+    def test_guarded_pure_step(self):
+        a=app();a['capabilities']={};a['inputs']=[['progress','Int'],['enabled','Bool'],['fallback','Bool']]
+        a['steps']=a['steps'][:1];a['output']='complete'
+        a['steps'][0].update(when='enabled',otherwise='fallback')
+        ns=compiled(a)
+        self.assertFalse(ns['run']({'progress':10000,'enabled':False,'fallback':False})['value'])
+        self.assertTrue(ns['run']({'progress':10000,'enabled':True,'fallback':False})['value'])
     def test_pure_app(self):
         a=app();a['capabilities']={};a['steps']=a['steps'][:1];a['output']='complete'
         ns=compiled(a)

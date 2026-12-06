@@ -22,7 +22,7 @@ import hybrid
 import compose
 import state_cap
 
-VERSION='0.19.0'
+VERSION='0.20.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
