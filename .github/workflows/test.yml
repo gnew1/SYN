@@ -23,6 +23,7 @@ jobs:
       - run: python benchmarks/module_text.py
       - run: python benchmarks/compiler_bench.py
       - run: python benchmarks/data.py
+      - run: python benchmarks/guarded.py
       - run: python cli.py run examples/lookup.synmt --inputs '{"xs":[5,8,5],"key":8}'
 
   portable:
@@ -40,6 +41,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_pmv.py -v
       - run: python -m unittest discover -s tests -p test_generalize.py -v
+      - run: python -m unittest discover -s tests -p test_guarded.py -v
       - run: python build_pmv.py
       - run: python dist/syn.pyz demo
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
