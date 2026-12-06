@@ -1,0 +1,7 @@
+(module update
+  (record Counter ((count Int)))
+  (record Transition ((state Counter) (result Int)))
+  (fn update ((state Counter) (request Int)) Transition
+    (body (let next (add (get__Counter__count state) request)
+      (assert (not (lt next 0))
+        (make__Transition (make__Counter next) next))))))
