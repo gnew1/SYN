@@ -13,3 +13,6 @@ S01 finite pure kernel: implemented. S02 agent interface and local repair: initi
 
 ## v0.7 data extension
 Fixed immutable product PairInt and tagged scalar options, collection generalizations and explicit abstract work charging. Shared data primitive implementation embedded in standalone output. User-defined record/variant declarations and pattern matching remain future work; measured generalizations need broader held-out benchmarks.
+
+## PMV v0.8
+A portable standard-library ZIP application with a unified user/agent CLI. Typed module hole filling extends prior graph edits; test manifests establish explicit acceptance evidence. The PMV is a bounded pure language product, not completion of the universal architecture.
