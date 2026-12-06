@@ -1,0 +1,7 @@
+(module main
+  (record Point ((x Int) (y Int)))
+  (variant Outcome ((ok Point) (error Int)))
+  (fn main ((x Int) (y Int)) Outcome
+    (body (if (lt x 0)
+      (make__Outcome__error 1)
+      (make__Outcome__ok (make__Point x y))))))

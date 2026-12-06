@@ -16,7 +16,7 @@ import syn_resources
 import generalize
 import guarded
 
-VERSION='0.10.0'
+VERSION='0.11.0'
 TEMPLATE='(module main\n  (fn main ((xs ListInt)) Int\n    (body (sum_int xs))))\n'
 def out(x): print(json.dumps(x,ensure_ascii=True,indent=2))
 def parse_json(s):
@@ -48,7 +48,7 @@ def inspect(p,target=None):
         if target not in p['functions']:syn.fail('E_REF',target,'unknown function')
         return {'base':base,'target':target,'definition':p['functions'][target],
                 'signature':report['signatures'][target],'holes':[h for h in report['holes'] if h['path'].split('/')[0]==target]}
-    return {'base':base,'format':p['syn'],'ready':not report['holes'],'report':report}
+    return {'base':base,'format':p['syn'],'ready':not report['holes'],'report':report,**({'schemas':p['schemas'],'schema_operations':{n:{'inputs':list(ins),'output':ret} for n,(ins,ret,_) in module.sr.schema_ops(p['schemas']).items()}} if p.get('syn')=='0.3' else {})}
 def fill(p,base,target,replacement):
     b=cli.backend(p);report=b.validate(p);current=b.identity(p)
     if base!=current:syn.fail('E_STALE',target,'refresh program identity',current=current)
@@ -60,7 +60,9 @@ def fill(p,base,target,replacement):
     sigs={n:(tuple(v['inputs']),v['output']) for n,v in report['signatures'].items()}
     # Independently constrain replacement's exact type, even if a parent let
     # would otherwise allow a changed type for an unused binding.
-    t=module.Checker(sigs).expr(replacement,h['scope'],target)
+    schemas=p.get('schemas',{})
+    ops={**module.OPS,**module.sr.schema_ops(schemas)}
+    t=module.Checker(sigs,schemas,ops).expr(replacement,h['scope'],target)
     module.need(t,h['type'],target)
     q=copy.deepcopy(p);parts=target.split('/')
     obj=q['functions'][parts[0]]

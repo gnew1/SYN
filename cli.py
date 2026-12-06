@@ -22,7 +22,7 @@ def decode(raw):
 def backend(p):
     if not isinstance(p,dict):syn.fail('E_FORMAT',None,'expected SYN document')
     if p.get('syn')=='0.1':return syn
-    if p.get('syn')=='0.2':return module
+    if p.get('syn') in ('0.2','0.3'):return module
     syn.fail('E_FORMAT',None,'unknown SYN version')
 
 def read(path):

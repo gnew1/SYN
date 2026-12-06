@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import syn
+import schema_runtime as sr
 from data_primitives import COMPOSITE_TYPES, composite_type, decode_composite, external_composite, extension_ops, extra_fuel
 
 TYPES = frozenset(('Int','Bool','ListInt','ListBool')) | COMPOSITE_TYPES
@@ -25,6 +26,7 @@ def list_type(t):
 def element_type(t):
     return t[4:] if t in ('ListInt','ListBool') else None
 def value_type(x,path):
+    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return x.type
     t=composite_type(x)
     if t is not None: return t
     if type(x) is tuple:
@@ -36,7 +38,8 @@ class Vector:
     __slots__=('type','items')
     def __init__(self,t,items):
         self.type=t; self.items=tuple(items)
-def value(x,t,path):
+def value(x,t,path,schemas=None):
+    if schemas and t in schemas: return sr.decode_schema(x,t,path,schemas,lambda v,typ,p:value(v,typ,p,schemas),syn.fail)
     if t in COMPOSITE_TYPES: return decode_composite(x,t,path,value,syn.fail)
     if t in ('Int','Bool'):
         if syn.value_type(x,path)!=t:
@@ -45,7 +48,8 @@ def value(x,t,path):
     if not isinstance(x,list) or len(x)>MAX_LIST:
         syn.fail('E_VALUE',path,'expected bounded JSON array',expected=t)
     return Vector(t,[value(v,element_type(t),path) for v in x])
-def external(x):
+def external(x,schemas=None):
+    if isinstance(x,(sr.RecordValue,sr.VariantValue)): return sr.encode_schema(x,schemas,lambda v:external(v,schemas))
     return list(x.items) if isinstance(x,Vector) else external_composite(x)
 
 def need(got,expected,path):
@@ -77,7 +81,8 @@ for t in ('Int','Bool'):
 OPS.update(extension_ops(Vector))
 
 class Checker:
-    def __init__(self,sigs):
+    def __init__(self,sigs,schemas=None,ops=None):
+        self.types=TYPES|set(schemas or {});self.ops=OPS if ops is None else ops
         self.sigs=sigs; self.count=0; self.holes=[]
     def expr(self,e,env,path,depth=0):
         self.count+=1
@@ -101,7 +106,7 @@ class Checker:
             return env[a[0]]
         if op=='hole':
             arity(1)
-            if not valid_type(a[0]): syn.fail('E_TYPE',path,'invalid hole type')
+            if not isinstance(a[0],str) or a[0] not in self.types: syn.fail('E_TYPE',path,'invalid hole type')
             self.holes.append({'path':path,'type':a[0],'scope':dict(env)})
             return a[0]
         if op=='let':
@@ -113,8 +118,8 @@ class Checker:
         if op=='assert':
             arity(2);need(sub(0),'Bool',path);return sub(1)
         if op=='op':
-            if not a or not isinstance(a[0],str) or a[0] not in OPS: syn.fail('E_OP',path,'unknown primitive')
-            ins,ret,_=OPS[a[0]];args(1,ins);return ret
+            if not a or not isinstance(a[0],str) or a[0] not in self.ops: syn.fail('E_OP',path,'unknown primitive')
+            ins,ret,_=self.ops[a[0]];args(1,ins);return ret
         if op=='call':
             if not a: syn.fail('E_ARITY',path,'missing function name')
             ins,ret=getfn(self.sigs,a[0],path);args(1,ins);return ret
@@ -143,8 +148,12 @@ class Checker:
         syn.fail('E_OP',path,'unknown expression',operation=op)
 
 def validate(p):
-    if not isinstance(p,dict) or set(p)!={'syn','functions','entry'} or p['syn']!='0.2':
-        syn.fail('E_FORMAT',None,'expected module format 0.2')
+    if not isinstance(p,dict) or not ((p.get('syn')=='0.2' and set(p)=={'syn','functions','entry'}) or (p.get('syn')=='0.3' and set(p)=={'syn','functions','entry','schemas'})):
+        syn.fail('E_FORMAT',None,'expected module format 0.2 or schema module 0.3')
+    schemas=p.get('schemas',{})
+    ops=OPS if p['syn']=='0.2' else {**OPS,**sr.check_schemas(schemas,TYPES,OPS,syn.fail)}
+    types=TYPES|set(schemas)
+    def valid(t):return isinstance(t,str) and t in types
     fs=p['functions']; entry=p['entry']
     if not isinstance(fs,dict) or not 1<=len(fs)<=MAX_FUNCTIONS:
         syn.fail('E_SIZE',None,'invalid function count')
@@ -154,15 +163,15 @@ def validate(p):
         if not name(n) or not isinstance(f,dict) or not {'params','returns','body'}<=set(f) or set(f)-{'params','returns','body','requires','ensures'}:
             syn.fail('E_FORMAT',n,'invalid function definition')
         ps=f['params'];ret=f['returns']
-        if not isinstance(ps,list) or len(ps)>MAX_PARAMS or not valid_type(ret):
+        if not isinstance(ps,list) or len(ps)>MAX_PARAMS or not valid(ret):
             syn.fail('E_TYPE',n,'invalid signature')
         env={}
         for pair in ps:
-            if not isinstance(pair,list) or len(pair)!=2 or not name(pair[0]) or pair[0]=='result' or pair[0] in env or not valid_type(pair[1]):
+            if not isinstance(pair,list) or len(pair)!=2 or not name(pair[0]) or pair[0]=='result' or pair[0] in env or not valid(pair[1]):
                 syn.fail('E_TYPE',n,'invalid or duplicate parameter')
             env[pair[0]]=pair[1]
         sigs[n]=signature(ps,ret); scopes[n]=env
-    c=Checker(sigs)
+    c=Checker(sigs,schemas,ops)
     for n,f in fs.items():
         env=scopes[n]
         need(c.expr(f['body'],env,n+'/body'),f['returns'],n+'/body')
@@ -184,6 +193,7 @@ def identity(p): return hashlib.sha256(canonical(p)).hexdigest()
 class Runtime:
     def __init__(self,p,fuel):
         self.p=p;self.left=fuel;self.initial=fuel;self.calls=0
+        self.ops={**OPS,**sr.schema_ops(p['schemas'])} if p.get('syn')=='0.3' else OPS
     def tick(self,n,path,depth):
         if depth>MAX_RUNTIME_DEPTH: syn.fail('E_DEPTH',path,'runtime nesting limit')
         if n>self.left: syn.fail('E_FUEL',path,'evaluation budget exhausted',remaining=self.left)
@@ -212,9 +222,9 @@ class Runtime:
             vals=[sub(i) for i in range(1,len(a))]
             charge=extra_fuel(a[0],vals)
             if charge: self.tick(charge,path,depth)
-            try: v=OPS[a[0]][2](*vals)
+            try: v=self.ops[a[0]][2](*vals)
             except ValueError as exc: syn.fail('E_DOMAIN',path,str(exc))
-            need(value_type(v,path),OPS[a[0]][1],path);return v
+            need(value_type(v,path),self.ops[a[0]][1],path);return v
         if op=='list':
             self.tick(len(a)-1,path,depth)
             return Vector(list_type(a[0]),[sub(i) for i in range(1,len(a))])
@@ -250,8 +260,8 @@ def execute(p,inputs=None,fuel=10000):
     if not isinstance(inputs,dict) or set(inputs)!={n for n,_ in f['params']}:
         syn.fail('E_INPUT',None,'input keys must match entry parameters')
     r=Runtime(p,fuel)
-    v=r.call(p['entry'],[value(inputs[n],t,n) for n,t in f['params']],0)
-    return {'value':external(v),'fuel_used':r.initial-r.left,'calls':r.calls}
+    v=r.call(p['entry'],[value(inputs[n],t,n,p.get('schemas')) for n,t in f['params']],0)
+    return {'value':external(v,p.get('schemas')),'fuel_used':r.initial-r.left,'calls':r.calls}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

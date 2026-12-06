@@ -1,5 +1,5 @@
-# SYN PMV 0.10.0 — portable functional product
-Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, arbitrary user-defined records, effects or measured LLM savings yet.
+# SYN PMV 0.11.0 — portable functional product
+Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, effects or measured LLM savings yet.
 
 ## Build and run
 From a checkout, run python build_pmv.py. This produces dist/syn.pyz (a Python ZIP application) and prints SHA-256. No pip or third-party packages. Copy just syn.pyz to a clean directory or compatible machine. Run python syn.pyz --version or python syn.pyz demo. On Windows use py -3 if python is unavailable. No installation into PATH is needed. The source checkout also supports python pmv.py with identical commands. Builds refuse to overwrite; choose a fresh --out path. ZIP timestamps and file order fixed; same input and compatible compression implementation yield identical archive.
@@ -48,3 +48,5 @@ New commands learn, registry, evidence, replay, recall and reuse. See [generaliz
 
 ## Guarded optimization
 Commands discover, dispatch and dispatch-receipt support the first exact structural rule, with conservative domain guard and budget-aware fallback. See [guarded optimization](guarded.md).
+
+Schema module 0.3 supports bounded nonrecursive nominal records and tagged variants. See [schema modules](schemas.md).
