@@ -1,4 +1,4 @@
-# SYN PMV 0.8.0 — portable functional product
+# SYN PMV 0.9.0 — portable functional product
 Scope: a working, locally executable language for bounded pure programs, for humans and AI agents. No network or AI account required at runtime. Python 3.10+ is the only external runtime requirement. No native machine-code target, arbitrary user-defined records, effects or measured LLM savings yet.
 
 ## Build and run
@@ -42,3 +42,6 @@ All output is JSON except grammar and --version; errors on stderr. No implicit e
 8. Prior regression suite and compiler parity remain green.
 9. Test portable archive on Linux and Windows CI; publish evidence per platform. Android/macOS not physically verified in this iteration.
 See tests/test_pmv.py and GitHub Actions for actual evidence.
+
+## Measured knowledge memory
+New commands learn, registry, evidence, replay, recall and reuse. See [generalization memory](generalizations.md) for precise admission, trust and domain limitations.

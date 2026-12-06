@@ -1,0 +1,1 @@
+(module main (fn step ((a Int) (b Int)) Int (body (add a b))) (fn main ((xs ListInt)) Int (body (fold step 0 xs))))
